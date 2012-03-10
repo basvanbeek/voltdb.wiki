@@ -55,8 +55,38 @@ If you haven't run Eclipse before you may have to click through a splash screen 
 
 ### 5. Create the Project
 
-_Coming soon_
+From the "File" menu, select "New" followed by "Java Project". You'll need to name this project using the exact same name as the folder that contains your VoltDB source code inside your Eclipse workspace. If your folder is named "VoltDB", name the project, "VoltDB". If you've done this part right, most of the options on the first screen will be greyed out. Everything needed to set up the project is pulled from the ".classpath" file, so you won't need to make any changes. You can click "Finish", or you can click "Continue" and then "Finish" to see what settings were used from the ".classpath" file.
+
+If all has gone well, your project will start building in the background. Once that is complete you will get a successful build with no errors (you will see Java compiler warnings, but those are expected). If you do see errors, skip ahead to the "When things go wrong" section below (apologies if there's no content there yet).
 
 ### 6. Set Global JVM Defaults
+
+If you plan on running VoltDB code from within Eclipse, you're going to want to tweak the configuration of the JVM while running VoltDB test code or application code. You'll want to add (at least) the following three JVM command line args:
+
+* `-ea`: This enables assertions. This has a trivial impact on performance, and in will often alert you to problems sooner and with more clarity.
+* `-Xmx1g`: This sets the max heap to 1GB. This is plenty large for almost any use of VoltDB. For most use cases, 256MB should be enough. If you have 8GB of system memory or more, a 1GB max heap is a safe choice.
+* `-Dlog4j.configuration=file:///home/username/workspace/voltdb/src/frontend/junit_log4j.properties`: This provides a sensible configuration to [log4j](http://logging.apache.org/log4j/), our primary logging library. If you don't pass this property to the JVM, you will see very little output from VoltDB. Note that your path to the config file will be slightly different. Make sure you prefix the path with "file://" to make it a URI. Note that absolute paths will have 3 slashes because one is the root directory.
+
+We at VoltDB know of two places to set args for the JVM used when running code inside Eclipse. You can set workspace-global options for all code run, as well as configuration for a single JUnit test case or main() routine. It would be nice if you could configure something global to a project only. If anyone knows how this might be accomplished, let us know.
+
+Setting JVM configuration for the entire workspace is usually preferred. That way you don't have to retype the settings all the time, and you're less likely to forget to enable assertions or logging for an individual test. To do this, first choose the "Preferences" menu item. This item is in the "Eclipse" menu on the Mac and in the "Window" menu on Linux (usually). From the hierarchical menu on the left, choose "Java" and then the sub-item, "Installed JREs". There should now be one or more JVMs listed on the right; one should be a default. To change the settings for a JVM globally, select it, and click "Edit...". A new dialog box will appear. Now you can add command line arguments to the third text box from the top, entitled, "Default VM Arguments:". My settings say something like:
+
+    -ea -Xmx1g -Dlog4j.configuration=file:///home/jhugg/workspace/voltdb/src/frontend/junit_log4j.properties
+
+Click "Finish" and now all code run from Eclipse should be properly set up.
+
+The other option is to set this same configuration for individual JUnit test cases or main() routines. To do this, select the "Properties" menu item from the "Project" menu. From the hierarchical menu on the left, choose "Run/Debug Settings". If you have never run any code in Eclipse, you may not have any launch configurations. Come back to this point after you have either run some code with the default settings, or created a launch configuration with the "New..." button. Once you have launch configurations, select one and click the "Edit..." button.
+
+The dialog that appears is tabbed at the top below the "Name:" field. Select the second tab named "Arguments". In the "VM arguments box in the middle, enter the same content from above:
+
+    -ea -Xmx1g -Dlog4j.configuration=file:///home/jhugg/workspace/voltdb/src/frontend/junit_log4j.properties
+
+Then click "OK". Your test or main() routine will now run with assertions, heap and logging set correctly. Note that you will need to make this settings change for each launch configuration. Since this rapidly becomes annoying, most people set these options globally.
+
+### 7. Running a JUnit test case from within Eclipse
+
+_Coming soon_
+
+### 8. When things go wrong
 
 _Coming soon_
