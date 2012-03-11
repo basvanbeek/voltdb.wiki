@@ -15,6 +15,30 @@ Parts of our test code requires [Valgrind](http://valgrind.org/) on Linux (but n
 
 There are other tools that are not required, but are quite useful, like [ccache](http://ccache.samba.org/).
 
+If you want to install the stuff we (VoltDB Engineers) do, then run one of these commands:
+
+For Centos 5.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get new Python, then packages:
+
+    wget http://download.fedoraproject.org/pub/epel/5/i386/epel-release-5-4.noarch.rpm
+    sudo rpm -Uvh epel*.rpm
+    sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc \
+        ant-trax gcc gcc-c++ python valgrind ntp python26 git-all python26-httplib2 \
+        python26-distribute python26-devel ccache
+
+For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get some newer stuff, then packages:
+
+    wget http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-5.noarch.rpm
+    sudo rpm -Uvh epel*.rpm
+    sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc ant-trax \
+        gcc gcc-c++ python valgrind ntp python26 git-all python-httplib2 \
+        python-setuptools python-devel ccache
+
+For Recent Ubuntus:
+
+    sudo apt-get -y install ant build-essential ant-optional default-jdk python \
+        valgrind ntp ccache git-arch git-completion git-core git-svn git-doc \
+        git-email python-httplib2 python-setuptools python-dev apt-show-versions
+
 ## Getting the code
 
     git clone https://github.com/VoltDB/voltdb.git
