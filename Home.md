@@ -4,6 +4,20 @@ The github wiki for the VoltDB project will focus on documentation for those loo
 
 For binary downloads, user documentation and our community support forums, please visit [our community site](http://community.voltdb.com/).
 
+## Getting In Touch
+
+Discussion about VoltDB building, developing, internals or contributing is best suited to our Google Groups discussion list: [http://groups.google.com/group/voltdb-dev](http://groups.google.com/group/voltdb-dev).
+
+Discussion about installing VoltDB, running VoltDB, developing apps, or monitoring VoltDB is best suited to our user forums here: [http://community.voltdb.com/forum](http://community.voltdb.com/forum).
+
+For one off suggestions or feedback, you can also send email [support@voltdb.com](mailto:support@voltdb.com).
+
+If you don't know the best place to ask your question or offer your feedback, just send it anywhere. We won't be annoyed because we love hearing from people using VoltDB.
+
+While this is Github, A pull request should probably not be the first we hear from you. It's very unlikely we'll be able to accept. Get in touch with us and we'll see how we can work together.
+
+## Contents (Red links are TODOs)
+
 1. Getting Set Up
    * [[Building VoltDB]]
    * [[Setting up an Eclipse Project]]
@@ -15,9 +29,11 @@ For binary downloads, user documentation and our community support forums, pleas
    * [[Anatomy of a Test Case]]
    * [[Submitting a Patch or Pull Request]]
 1. VoltDB Internals
+   * [[10,000ft Overview]]
    * [[The System Catalog]]
    * [[VoltCore]]
    * [[The Project Compiler]]
    * [[The SQL Planner]]
-   * [[
+   * [[The Storage & Execution Engine]]
+   * [[Transaction Management]]
    
