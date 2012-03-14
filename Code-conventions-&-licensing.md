@@ -16,8 +16,26 @@ Our code conventions are not as comprehensive as some projects. In general, try 
 
 ## Appropriate Licenses
 
-_coming soon_
+Our binary distribution is licensed under the [GPL3](http://gplv3.fsf.org/) and is copyright [VoltDB Inc](http://voltdb.com).
+
+Code written for VoltDB has two main licenses. The product code in [/src](https://github.com/VoltDB/voltdb/tree/master/src) is licensed under GPLv3. The test code in [/tests](https://github.com/VoltDB/voltdb/tree/master/tests) is licensed under [MIT/X11](http://en.wikipedia.org/wiki/MIT_License). Since some of the code is GPL3, the whole kit is GPL3. So why license the test code differently? If you want to take any of the test code to test your VoltDB projects, or to test other software, you are not bound by the GPL3. If you make improvements, we'd love it if you contributed them back to us, but it's not legally required.
+
+Note that we integrate a lot of third party code with VoltDB. All the third party code has GPL3 compatible licenses and are used according to the terms of both the original license and the GPL. We have made some changes to some of the third-party code we integrate. When the changes are significant, we make license the _changes_ to the original files as GPL3 with VoltDB copyright. The original versions of the file are still licensed by the original copyright holder under the original license. The header at the top of the file should make that clear.
+
+So the VoltDB source typically has two licensing related headers at the top of its code.
+
+* [gpl3_voltdb.txt](https://github.com/VoltDB/voltdb/blob/master/tools/approved_licenses/gpl3_voltdb.txt) for GPL3 Java and C++ source.
+* [mit_x11_voltdb.txt](https://github.com/VoltDB/voltdb/blob/master/tools/approved_licenses/mit_x11_voltdb.txt) for MIT/X11 Java and C++.
+
+Files that were originally third-party code with significant changes may have a different, hybrid header ([example](https://github.com/VoltDB/voltdb/blob/master/tools/approved_licenses/gpl3_hstore_and_voltdb.txt)). Code from the H-Store project is the most exemplary of this kind of file.
 
 ## licensecheck.py - Our Code Checking Tool
 
-_coming soon_
+We have a tool that runs as part of our standard test suite (`ant check`) called _licensecheck.py_. It lives in [/tools/licensecheck.py](https://github.com/VoltDB/voltdb/blob/master/tools/licensescheck.py). You can run it by itself using `ant licensecheck`.
+
+It checks that every first-party source file has an appropriate header describing copyright and license for that file. There are a set of enforced rules that verify that code in certain folders can only have certain licenses. For example, it checks that files in /src don't have an MIT/X11 license.
+
+It also checks for two whitespace rules.
+
+* Lines don't end in trailing whitespace.
+* No tabs anywhere in the file.
