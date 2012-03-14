@@ -106,4 +106,12 @@ Note that if you pull changes that affect the C++ code, or if you switch to a br
 
 #### The Eclipse project's ".classpath" file it out of date ####
 
-_Details coming soon, but the short answer is re-copy the template.classpath to .classpath (over your own .classpath file)._
+The Eclipse ".classpath" file lists all of the Java jar files, src directories and JVMs the project needs. 
+
+Take a not so hypothetical example where a VoltDB engineer has upgraded VoltDB's embedded HTTP server Jetty. Jetty has 5 jars in the /lib directory, each with a version number in the filename. If they get updated, hopefully the engineer who updated them also updated the "template.classpath" file. 
+
+Still, your personal ".classpath" folder won't be changed, as it's not part of the repository. When you pull the change, you'll notice an exclamation point error over the project's icon in the Package Explorer in Eclipse. There are two ways to fix this. The easy way is to simply re-copy the "template.classpath" over your ".classpath" again. The second option is to use Eclipse's "Java Build Path" GUI editor. With the project root highlighted in the "Package Explorer", open the "File" menu and select "Properties". From the "Properties" dialog box, choose "Java Build Path" from the hierarchical menu on the left. This brings up a tabbed editor on the left where you can add source folders, Java jars and JVM settings.
+
+To use this dialog to fix the specific Jetty upgrade problem, select the "Libraries" tab. Find the 5 missing jars in the list and use the "Remove" button to get rid of them. Then click the "Add JARs" button and navigate to the "lib" directory inside your project. There are lots of jars in this folder, but those that are already included in the project will be hidden. You should only see the five new Jetty jars, so add those and the errors will go away.
+
+Another problem that might arise is that a VoltDB engineer might add a new jar and start using it. This can be fixed the exact same two ways, but it will manifest itself as regular Java errors, rather than missing jar reference errors (red Xs, not !s). The errors will be wherever a class from the new jar is used in the source.
