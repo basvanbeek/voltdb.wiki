@@ -1,5 +1,3 @@
-_The following is skeleton documentation in the process of being expanded._
-
 ## Setting up your environment
 
 VoltDB's code and build system is setup to run on 64-bit Linux or OS X running on X86_64. We've built on linux kernels from 2.6.18 and up. We test OS X builds on 10.6 and 10.7, but the basic build may still work on 10.5.
