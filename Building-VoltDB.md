@@ -48,6 +48,8 @@ For Recent Ubuntus:
     cd voltdb
     ant
 
+To do a clean build, run `ant clean`. It's a good idea to do a clean build if you switch branches or if you remove code. Once catch with Java is that if you remove a source file (especially a JUnit test), the compiled class file is not automatically removed from the classpath used for later runs. A clean build will fix this.
+
 ## Running Unit Tests
 
 Our primary test target is `ant check`, which runs all of the basic unit tests of the C++ code, the Java code and the distribution building process. A warning: it takes over an hour on fast quad-core desktops. Some tests may not pass on slower machines or machines with less than 8gb of ram. These are known issues being currently addressed.
