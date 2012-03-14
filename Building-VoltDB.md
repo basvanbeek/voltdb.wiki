@@ -51,3 +51,11 @@ For Recent Ubuntus:
 ## Running Unit Tests
 
 Our primary test target is `ant check`, which runs all of the basic unit tests of the C++ code, the Java code and the distribution building process. A warning: it takes over an hour on fast quad-core desktops. Some tests may not pass on slower machines or machines with less than 8gb of ram. These are known issues being currently addressed.
+
+To run just the JUnit tests, try `ant junit`. Note, this won't re-build, so `ant && ant junit` might work better.
+
+To run just the Execution Engine tests (C++), run `ant eecheck`.
+
+To run an individual JUnit test case like _org.voltdb.TestParameterSet_, try `ant junitclass -Djunitclass=TestParameterSet`.
+
+To learn about additional Ant tasks, try `ant -p`. Feel free to ask questions as well.
