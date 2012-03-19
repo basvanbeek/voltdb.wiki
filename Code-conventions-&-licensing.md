@@ -1,6 +1,6 @@
 ## Code Conventions
 
-Our code conventions are not as comprehensive as some projects. In general, try to make code look like other code and try to make code look as good as possible. If you have questions, we'll happily review code. Items below marked with **(Hard Rule)** are enforced by our source code checker mentioned at the end of the page (coming soon).
+Our code conventions are not as comprehensive as some projects. In general, try to make code look like other code and try to make code look as good as possible. If you have questions, we'll happily review code. Items below marked with **(Hard Rule)** are enforced by our source code checker mentioned at the end of the page.
 
 * All files have an appropriate license, see below. **(Hard Rule)**
 * No tabs anywhere in any source file. **(Hard Rule)**
