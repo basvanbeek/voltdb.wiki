@@ -105,8 +105,9 @@ Note that if you pull changes that affect the C++ code, or if you switch to a br
 
     ant clean && ant
 
-#### The Eclipse project's ".classpath" file it out of date ####
+#### Project 'voltdb' is missing required library: ... ####
 
+This error indicates that the Eclipse project's ".classpath" file it out of date.
 The Eclipse ".classpath" file lists all of the Java jar files, src directories and JVMs the project needs. 
 
 Take a not so hypothetical example where a VoltDB engineer has upgraded VoltDB's embedded HTTP server Jetty. Jetty has 5 jars in the /lib directory, each with a version number in the filename. If they get updated, hopefully the engineer who updated them also updated the "template.classpath" file. 
