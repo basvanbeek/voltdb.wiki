@@ -23,10 +23,12 @@ _CLUSTER_: The collection of nodes comprising a VoltDB database.
 Each node can divided roughly into a top-half and a bottom-half. The top-half is responsible for I/O, inter and intra node communication, and the top half the transaction ordering protocol. The bottom half is responsible for transactionally running stored procedures, executing SQL and storing user data.
 
 The major sub-systems of the top-half are:
+
 * {VoltNetwork} - a network I/O pool and socket selector implemented with Java NIO
 * {ClientInterface} - logic to accept, authenticate and authorize client connections and stored procedure invocations.
 * {SimpleDTXNInitiator} - the top half the transaction manager that assigns transaction ids, correlates and de-dupes replicated responses, and runs the per-node portion of the transaction ordering protocol.
 
 The major sub-systems of the bottom-half are:
-* {ExecutionSite} - exclusives one partition replica. Runs stored procedures and processes multi-partition work units that require access to the associated partition replica. Owns a single {RestrictedPriorityQueue}, which runs the per-partition-replica part of transaction ordering protocol.
+
+* {ExecutionSite} - exclusively owns one partition replica. Runs stored procedures and processes multi-partition work units that require access to the associated partition replica. Owns a single {RestrictedPriorityQueue}, which runs the per-partition-replica part of transaction ordering protocol.
 * {ExecutionEngine} - the  C++ storage and SQL implementation.
