@@ -10,7 +10,7 @@ _K-FACTOR_: K-factor is the partition replication factor. A partition is replica
 
 _NODE_: A node is a computer running a VoltDB database process. Each node contains one or more partition replicas.
  
-_CLUSTER_: The collection of nodes comprising a VoltDB database.
+_CLUSTER_: A cluster comprises nodes that form a single VoltDB database.
 
 ## Key Points
 
