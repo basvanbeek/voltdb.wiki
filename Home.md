@@ -29,6 +29,7 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[Anatomy of a Test Case]]
    * [[Submitting a Patch or Pull Request]]
 1. VoltDB Internals
+   * [[Glossary of VoltDB Jargon]]
    * [[10,000ft Overview]]
    * [[The System Catalog]]
    * [[VoltCore]]
