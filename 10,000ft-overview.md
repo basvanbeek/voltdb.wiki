@@ -20,7 +20,7 @@ _CLUSTER_: A cluster comprises nodes that form a single VoltDB database.
 
 ## A summary of key subsystems
 
-Each node can divided roughly into a top-half and a bottom-half. The top-half is responsible for I/O, inter and intra node communication, and the top half the transaction ordering protocol. The bottom half is responsible for transactionally running stored procedures, executing SQL and storing user data.
+Each node can be divided roughly into a top-half and a bottom-half. The top-half is responsible for I/O, inter and intra node communication, and part of the transaction ordering protocol. The bottom half is responsible for transactionally running stored procedures, executing SQL and storing user data.
 
 The major sub-systems of the top-half are:
 
