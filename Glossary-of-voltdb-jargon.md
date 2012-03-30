@@ -12,7 +12,7 @@ _NODE_: A node is a computer running a VoltDB database process. Each node contai
  
 _CLUSTER_: A cluster comprises nodes that form a single VoltDB database.
 
-## VoltDB Database Replication Terms
+### VoltDB Database Replication Terms
 
 _MASTER_: A cluster that is a VoltDB Database Replication source for a remote cluster.
 
