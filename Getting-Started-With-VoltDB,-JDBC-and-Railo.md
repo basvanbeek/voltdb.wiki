@@ -76,18 +76,18 @@ cd examples/voter
 ./run.sh server
 ```
 
-## Install the VoltDB Jar File
+## Install the VoltDB Client Jar File
 
 On Linux, assuming you installed railo to /opt and your working directory is the root of the unpacked distribution archive, you can run the following command.
  
 ```bash 
-sudo cp voltdb/voltdb-2.5.jar /opt/railo/lib
+sudo cp voltdb/voltdbclient-2.5.jar /opt/railo/lib
 ```
 
 On Macintosh, assuming you installed railo to /Library and your working directory is the root of the unpacked distribution archive, you can run the following command.
  
 ```bash 
-sudo cp voltdb/voltdb-2.5.jar //Library/Railo/lib
+sudo cp voltdb/voltdbclient-2.5.jar //Library/Railo/lib
 ```
 
 ## Restart Railo
