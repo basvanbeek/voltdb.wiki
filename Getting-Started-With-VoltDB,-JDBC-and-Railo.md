@@ -29,12 +29,7 @@ sudo ./railo-_version_-linux-x64-installer.run
 - Accept or change the installation directory.
 - Accept or change users and passwords.
 - Accept or change the server port (default is 8888).
-- Allow it to install the Apache Connector.
-- Fix apache control script location as needed, e.g. /etc/init.d/apache2 on Ubuntu.
-- Fix the Apache modules directory as needed, e.g. /usr/lib/apache2/modules on Ubuntu.
-- Fix the Apache configuration file path as needed, e.g. /etc/apache2/httpd.conf on Ubuntu.
-- Fix the Apache logs directory as needed, e.g. /var/log/apache2 on Ubuntu.
-
+- Do not install the Apache Connector if you want to avoid configuring it for Apache.
 
 ## Install Railo on Macintosh
 
@@ -95,6 +90,12 @@ sudo cp voltdb/voltdbclient-2.5.jar //Library/Railo/lib
 Restarting Railo allows the Tomcat server to recognize the newly-installed VoltDB jar.
 
 On Linux you might run the following command.
+
+```bash
+sudo service railo_ctl restart
+```
+
+or
 
 ```bash
 sudo /etc/init.d/railo_ctl restart
