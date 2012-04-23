@@ -4,6 +4,11 @@ The github wiki for the VoltDB project will focus on documentation for those loo
 
 For binary downloads, user documentation and our community support forums, please visit [our community site](http://community.voltdb.com/).
 
+## Contributing to VoltDB
+
+We welcome contributions to the VoltDB community edition.  Before we can accept pull requests and other contributions, however, we need each contributor to sign a Contributor License Agreement (CLA).  This agreement can be found here:
+http://community.voltdb.com/system/files/VoltDB-CLA-3-26-10.pdf.  To submit the agreement, please email a scanned copy of the signed agreement to contrib@voltdb.com.
+
 ## Getting In Touch
 
 Discussion about VoltDB building, developing, internals or contributing is best suited to our Google Groups discussion list: [http://groups.google.com/group/voltdb-dev](http://groups.google.com/group/voltdb-dev).
