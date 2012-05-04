@@ -44,6 +44,8 @@ Client processes typically call into language-specific libraries (aka "drivers")
 
 Users run {VoltCompiler} to process a project XML file and stored procedure class files into a VoltDB catalog jarfile. {VoltCompiler} uses {org.voltdb.planner.QueryPlanner} to prepare plans for {SQLStmts} extracted from user stored procedures.
 
+## A Note on Query Plan Execution
+
 Plans are organized as a list or tree of plannodes that are serialized into the C++ ExecutionEngine where they drive the processing of the stored user data.
 
 The processing proceeds in stages that include scanning tables and indexes, filtering, matching, and calculating aggregations. For some queries that cannot be satisfied by the data on a single partition replica, the plans are partially dismantled into PlanFragments. Each PlanFragment is a unit of work that can be completed independently by an ExecutionSite either because it processes only the data in its partition replica or because other data has been transmitted to that ExecutionSite as the intermediate result of an earlier PlanFragment. So, every PlanFragment starts with a scan of local partition data and/or data received from other ExecutionSites and ends with transmission of a result. That result may either be a partial result sent to an ExecutionSite for further processing in the next PlanFragment or a final result sent to the client process.  
