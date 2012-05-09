@@ -65,13 +65,13 @@ If you plan on running VoltDB code from within Eclipse, you're going to want to 
 
 * `-ea`: This enables assertions. This has a trivial impact on performance, and it will often alert you to problems sooner and with more clarity.
 * `-Xmx1g`: This sets the max heap to 1GB. This is plenty large for almost any use of VoltDB. For most use cases, 256MB would be enough, but if you have 8GB of system memory or more, a 1GB max heap is a safer choice.
-* `-Dlog4j.configuration=file:///home/username/workspace/voltdb/src/frontend/junit_log4j.properties`: This provides a sensible configuration to [log4j](http://logging.apache.org/log4j/), our primary logging library. If you don't pass this property to the JVM, you will see very little output from VoltDB. Note that your path to the config file will be slightly different (particularly, it will contain your own username). Make sure you prefix the path with "file://" to make it a URI. Note that absolute paths will have a 3rd slash to denote the root directory.
+* `-Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml`: This provides a sensible configuration to [log4j](http://logging.apache.org/log4j/), our primary logging library. If you don't pass this property to the JVM, you will see very little output from VoltDB. Note that your path to the config file will be slightly different (particularly, it will contain your own username). Make sure you prefix the path with "file:" to make it a URI. Note that absolute paths will have a 3rd slash to denote the root directory. The example above uses a relative path off of the ${workspace_loc} variable. Change "voltdb" to reflect your project name, if different.
 
 We at VoltDB know of two places to set args for the JVM used when running code inside Eclipse. You can either set workspace-global options for all code run, or local options for a particular JUnit test case or main() routine. It would be nice if you could configure something project-global so that, for instance, it affected only VoltDB executables but not other projects in your workspace. If anyone knows how this might be accomplished, let us know.
 
 Setting JVM configuration for the entire workspace is usually preferred. That way you don't have to retype the settings all the time, and you're less likely to forget to enable assertions or logging for an individual test. To do this, first choose the "Preferences" menu item. This item is in the "Eclipse" menu on the Mac and in the "Window" menu on Linux (usually). From the hierarchical menu on the left, choose "Java" and then the sub-item, "Installed JREs". There should now be one or more JVMs listed on the right; one should be a default. To change the settings for a JVM globally, select it, and click "Edit...". A new dialog box will appear. Now you can add command line arguments to the third text box from the top, entitled, "Default VM Arguments:". My settings say something like:
 
-    -ea -Xmx1g -Dlog4j.configuration=file:///home/jhugg/workspace/voltdb/src/frontend/junit_log4j.properties
+    -ea -Xmx1g -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
 
 Click "Finish" and now all code run from Eclipse should be properly set up.
 
@@ -79,7 +79,7 @@ The other option is to set this same configuration for individual JUnit test cas
 
 The dialog that appears is tabbed at the top below the "Name:" field. Select the second tab named "Arguments". In the "VM arguments box in the middle, enter the same content from above:
 
-    -ea -Xmx1g -Dlog4j.configuration=file:///home/jhugg/workspace/voltdb/src/frontend/junit_log4j.properties
+    -ea -Xmx1g -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
 
 Then click "OK". Your test or main() routine will now run with assertions, heap and logging set correctly. Note that you will need to make this settings change for each launch configuration. Since this rapidly becomes annoying, most people set these options globally.
 
