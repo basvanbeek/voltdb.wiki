@@ -7,6 +7,7 @@
 All of the above are described [[here|Building VoltDB]].
 
 * You have installed Eclipse, either via a download from [eclipse.org](http://eclipse.org/downloads), or via your distribution's package manager. Note that the current version of Eclipse at the time of this writing is Eclipse Indigo 3.7 and many distributions will package an older version. Downloading is pretty painless as the install has no real dependencies. 
+* You are running recent code from the master branch. If not your mileage may vary.
 
 ### 1. Create or choose an Eclipse workspace directory
 
@@ -117,3 +118,21 @@ Still, your personal ".classpath" folder won't be changed, as it's not part of t
 To use this dialog to fix the specific Jetty upgrade problem, select the "Libraries" tab. Find the 5 missing jars in the list and use the "Remove" button to get rid of them. Then click the "Add JARs" button and navigate to the "lib" directory inside your project. There are lots of jars in this folder, but those that are already included in the project will be hidden. You should only see the five new Jetty jars, so add those and the errors will go away.
 
 Another problem that might arise is that a VoltDB engineer might add a new jar and start using it. This can be fixed the exact same two ways, but it will manifest itself as regular Java errors, rather than missing jar reference errors (red Xs, not !s). The errors will be wherever a class from the new jar is used in the source. Please contact us at VoltDB if you experience any error like this that is not fixed by re-copying the `template.classpath` file.
+
+#### Inconsistent stackmap frames... ####
+
+Something like the following error may occur if you are running Eclipse 3.7 under Java 7 in Linux.
+
+    java.lang.VerifyError: Inconsistent stackmap frames at branch target 162 in method org.hsqldb_voltpatches.persist.PersistentStoreCollectionSession.getStore(Ljava/lang/Object;)Lorg/hsqldb_voltpatches/persist/PersistentStore; at offset 9
+        at org.hsqldb_voltpatches.SessionData.<init>(SessionData.java:86)
+        at org.hsqldb_voltpatches.Session.<init>(Session.java:200)
+        at org.hsqldb_voltpatches.SessionManager.<init>(SessionManager.java:70)
+        ...
+
+The bug and a work-around is mentioned on the following web page.
+
+    https://bugs.eclipse.org/bugs/show_bug.cgi?id=366999
+
+Basically the easiest fix is to add the following option to the default JRE VM arguments:
+
+    -XX:-UseSplitVerifier
