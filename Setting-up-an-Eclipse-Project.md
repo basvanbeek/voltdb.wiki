@@ -129,9 +129,7 @@ Something like the following error may occur if you are running Eclipse 3.7 unde
         at org.hsqldb_voltpatches.SessionManager.<init>(SessionManager.java:70)
         ...
 
-The bug and a work-around is mentioned on the following web page.
-
-    https://bugs.eclipse.org/bugs/show_bug.cgi?id=366999
+The bug and a work-around is mentioned in [Eclipse Bugzilla #366999](https://bugs.eclipse.org/bugs/show_bug.cgi?id=366999).
 
 Basically the easiest fix is to add the following option to the default JRE VM arguments:
 
