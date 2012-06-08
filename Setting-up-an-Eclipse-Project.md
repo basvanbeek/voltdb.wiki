@@ -86,13 +86,7 @@ Then click "OK". Your test or main() routine will now run with assertions, heap 
 
 ### 7. VoltDB Coding Conventions and Eclipse Save Actions
 
-VoltDB has several coding convention that is enforced during build:  
-
-* Remove all trailing spaces at the end of a line, and even on blank (empty) lines.  Prior to checking in code,  you should run "ant licensecheck" and it will verify that your code doesn't have trailing whitespaces.  
-
-* VoltDB also requires using spaces instead of tabs.
-
-If you are an Eclipse user, you can set up a default "Save Action" to "Remove trailing white spaces on all lines".  
+VoltDB has several coding convention that is enforced during build.  Specifically, you must remove all trailing spaces at the end of a line, and even on blank (empty) lines. Code convention information [here](https://github.com/VoltDB/voltdb/wiki/Code-conventions-&-licensing). Prior to checking in code, you should run "ant licensecheck" and it will verify that your code doesn't have trailing whitespaces. If you are an Eclipse user, which I assume you are since you are reading this chapter, you can set up a default "Save Action" to "Remove trailing white spaces on all lines".  
 
 If you create a default Save Action, VoltDB recommends creating the action with the following settings:
 
