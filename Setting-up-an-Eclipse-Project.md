@@ -84,7 +84,44 @@ The dialog that appears is tabbed at the top below the "Name:" field. Select the
 
 Then click "OK". Your test or main() routine will now run with assertions, heap and logging set correctly. Note that you will need to make this settings change for each launch configuration. Since this rapidly becomes annoying, most people set these options globally.
 
-### 7. Running a JUnit test case from within Eclipse
+### 7. VoltDB Coding Conventions and Eclipse Save Actions
+
+VoltDB has several coding convention that is enforced during build:  
+
+* Remove all trailing spaces at the end of a line, and even on blank (empty) lines.  Prior to checking in code,  you should run "ant licensecheck" and it will verify that your code doesn't have trailing whitespaces.  
+
+* VoltDB also requires using spaces instead of tabs.
+
+If you are an Eclipse user, you can set up a default "Save Action" to "Remove trailing white spaces on all lines".  
+
+If you create a default Save Action, VoltDB recommends creating the action with the following settings:
+
+* Open  project Properties->Java->Editor->Save Actions.
+* Select "Perform the selected actions on save"
+* Select "Organize imports"
+* Select "Additional actions", and then choose "Configure..."
+* Configure: "Remove unused imports"
+* Configure: "Add missing @Override annotations"
+* Configure: "Add missing @Override annotations to implementations of interface methods"
+* Configure: "Add missing @Deprecated annotations"
+* Configure: "Remove training white spaces on all lines"
+
+Note that if your save action reformats the source code considerably, please apply the reformatting first, check it in to git, then apply your changes.  This will highlight a concise change/diff set for your changes.
+
+Additionally, a rule of thumb when editing VoltDB code:  Do not introduce new code formatting - follow the current formatting conventions already in use in the code you are editing, or migrate it to the following:
+
+    class Foo implements PureAwesome
+    {
+       public void kickAss()
+       {
+           if (takeNames) {
+           }
+           else {
+           }
+       }
+    }
+
+### 8. Running a JUnit test case from within Eclipse
 
 There is nothing unique to VoltDB about running JUnit tests from within Eclipse. There's lots of documentation out there and your search engine of choice will be good to you.
 
@@ -94,7 +131,7 @@ At the main Eclipse window, with the "Package Explorer" tab open (usually on the
 
 The test should run and the "JUnit" tab in Eclipse should have a nice green bar showing all tests passed.
 
-### 8. When things go wrong
+### 9. When things go wrong
 
 This section lists some common problems and their solutions, but will continue to get fleshed out a bit. Feedback on this section is welcome.
 
