@@ -40,6 +40,7 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[VoltCore]]
    * [[The Project Compiler]]
    * [[The SQL Planner]]
+   * [[Implementing SQL Functions]]
    * [[The Storage & Execution Engine]]
    * [[Transaction Management]]
    
