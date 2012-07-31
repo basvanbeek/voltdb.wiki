@@ -5,7 +5,8 @@ The first step to implementing a new SQL function is validating that it really i
 In particular, if the function you are defining is the VoltDB re-implementation of a SQL function already supported by HSQL, you should determine whether HSQL implements it as a "native" SQL function (like "SUBSTRING" ) or as an "alias" to some differently named native SQL function (like "SUBSTR" for "SUBSTRING"). If you try to invoke some function "X" and get an error that function "Y" is not implemented, you will probably not get any benefit from implementing "X" in VoltDB. You will usually be better off implementing function "Y" according to its HSQL definition, at which point, the implementation of function "X" will be provided "for free".  It is also possible to divorce an alias like "X" from its native implementation "Y" to implement "X" separately as a first-class SQL function in VoltDB, especially if "X" has default arguments, allowing it to have a more optimal implementation than just passing those arguments explicitly to "Y" – but that process is beyond the scope of this document.
 
 If the function you are defining is new to HSQL, you are likely to get a more obscure error message about schema permissions – HSQL assumes that the function exists, but you just aren't allowed to see it. Testing in this case confirms that your new function is not a reserved HSQL keyword – in which case would likely to get some other syntax error – and the instructions here for implementing a non-reserved-word function may not suffice).  For safety, compare the error message you get from invoking your not-yet-implemented function to the error message you get from some at-least-as-unlikely function name like ""I_KNOW_THIS_IS_NOT_A_RESERVED_WORD" in its place.
-How to add a new SQL function implementation (overview)
+
+# How to add a new SQL function implementation (overview)
 
 Each new SQL function (i.e. each function callable from within a SQL statement – except for aliases) must have an associated "funcType" value which is a unique function ID number associated with it (specifically, with its name and possibly with its number and types of arguments) in the HSQL parser.
 
@@ -18,7 +19,8 @@ Naturally, each SQL function will require a C++ function implementation. This is
 Functions not formerly supported by HSQL require some additional effort in the FunctionForVoltDB.java code that helps to parse the SQL statements.
 
 All new functions should be tested for functionality and for type-safety. Testing should include ee-level C++ unit testing as well as SQL-statement-level testing.
-Adding function implementations in C++
+
+# Adding function implementations in C++
 
 In src/ee/expressions/functionexpression.cpp,
 
@@ -26,9 +28,9 @@ In src/ee/expressions/functionexpression.cpp,
 
 Implement your function as an explicit instantiation of one of:
 
-    the NValue NValue::callUnary() member function template for single-argument functions   
-    the NValue NValue::callConstant() static member function template for no-argument "system" functions   
-    the NValue NValue::call(const std::vector<NValue>& arguments) static member function template for multi-argument functions
+- the NValue NValue::callUnary() member function template for single-argument functions   
+- the NValue NValue::callConstant() static member function template for no-argument "system" functions   
+- the NValue NValue::call(const std::vector<NValue>& arguments) static member function template for multi-argument functions
 
 Using existing instantiations like the one shown below (copied from functionexpression.cpp) and/or like the non-template member functions of NValue in NValue.hpp to learn from and build on, implement your own function.
 
@@ -117,16 +119,17 @@ Also, in src/ee/expressions/functionexpression.cpp,
 
 establish an association between your funcType value and its implementation by adding an "else if" clause following the pattern above. Each clause should instantiate the templated FunctionExpression class that matches your function's implementation:
 
-    new ConstantFunctionExpression<FUNC_...> for a no-argument function (example not shown)
-    new UnaryFunctionExpression<FUNC_...> for a one-argument function
-    new GeneralFunctionExpression<FUNC_...> for a multi-argument function
+- new ConstantFunctionExpression<FUNC_...> for a no-argument function (example not shown)
+- new UnaryFunctionExpression<FUNC_...> for a one-argument function
+- new GeneralFunctionExpression<FUNC_...> for a multi-argument function
 
-Are we there yet?
+# Are we there yet?
 
 If the function you are defining is the VoltDB re-implementation of a standard SQL function already supported by HSQL, you simply need to switch off the "safety" that is keeping its fncType from being passed to VoltDB. This can be found in the FunctionSQL constructor, the FunctionCustom constructor, or the FunctionCustom factory method. It takes the form of an assignment to the voltDisabled property inside a switch case specific to your function's funcType value. Simply remove the assignment to voltDisabled for that case – and NO OTHERS – be careful to watch for fall-through cases handling other functions/funcTypes. Then you're all done except for the testing/debugging.
 
 If the function you are defining is new to HSQL, HSQL parser support must be explicitly configured.
-Configure HSQL parser support for VoltDB-only functions
+
+# Configure HSQL parser support for VoltDB-only functions
 
 In src/hsqldb19b3/org/hsqldb_voltpatches/FunctionForVoltDB.java
 
@@ -152,7 +155,8 @@ add another private static final int FUNC_VOLT_... to hold your new unique funcT
         optionally marks arguments or ranges of arguments as optional by preceding them with Tokens.X_OPTION followed by a number, which is the number of following parser Tokens to consider optional – these counts will typically include leading Tokens.COMMA separators.
 
 The parser tokens vector is actually more complex and expressive than this, supporting keyword constants and keyword-prefixed arguments but these are rarely needed in new functions. See src/hsqldb19b3/org/hsqldb_voltpatches/FunctionSQL.java for more advanced examples.
-Add HSQL type-check support
+
+# Add HSQL type-check support
 
 Also in src/hsqldb19b3/org/hsqldb_voltpatches/FunctionForVoltDB.java
 
@@ -161,7 +165,8 @@ Also in src/hsqldb19b3/org/hsqldb_voltpatches/FunctionForVoltDB.java
 @ about line ???
 
 configure type-checking (actually, this should be data-driven from the FunctionId).
-There will be a test.
+
+# There will be a test.
 
 Finally, in tests/frontend/org/voltdb/regressionsuites/TestFunctionsSuite.java
 
