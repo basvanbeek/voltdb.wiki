@@ -183,9 +183,7 @@ The full example code below pulls together the previous code snippets and adds s
                 // Perform the client actions.
                 client.callProcedure("TestProcedure", 1, 111, "some text");
                 // More actions go here.
-    
-    
-        }
+            }
             catch (Exception e) {
                 e.printStackTrace();
             }
