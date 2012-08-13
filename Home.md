@@ -43,4 +43,6 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[Implementing SQL Functions]]
    * [[The Storage & Execution Engine]]
    * [[Transaction Management]]
+1. VoltDB Application Development
+   * [[Using Eclipse to Develop and Debug VoltDB Client Applications]]
    
