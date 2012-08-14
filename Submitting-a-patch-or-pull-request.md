@@ -12,3 +12,7 @@ Note:
 
 It will be easier to keep your work merge-able (conflict-free) if you don't work directly on your master branch in your VoltDB fork.  Rather, keep your master branch in sync with the VoltDB repository and apply your changes on a branch of your fork.
 
+For further reading:
+
+Forking a repository: https://help.github.com/articles/fork-a-repo
+Using pull requests: https://help.github.com/articles/using-pull-requests/
