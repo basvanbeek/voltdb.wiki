@@ -15,4 +15,5 @@ It will be easier to keep your work merge-able (conflict-free) if you don't work
 For further reading:
 
 Forking a repository: https://help.github.com/articles/fork-a-repo
+
 Using pull requests: https://help.github.com/articles/using-pull-requests/
