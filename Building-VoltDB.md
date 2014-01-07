@@ -4,24 +4,16 @@ VoltDB's code and build system is setup to run on 64-bit Linux or OS X running o
 
 In addition, VoltDB's build system requires the following software:
 
-* Java 1.6 or 1.7
+* Java 1.7
 * Apache [Ant](http://ant.apache.org/) 1.7 or newer
 * GNU C++ 4.2 or newer or many versions of GCC/Clang
-* [Python](http://python.org) 2.4 or newer
+* [Python](http://python.org) 2.6 or newer (probably works on 2.4 for now)
 
 Parts of our test code requires [Valgrind](http://valgrind.org/) on Linux (but not OS X).
 
 There are other tools that are not required, but are quite useful, like [ccache](http://ccache.samba.org/).
 
 If you want to install the stuff we (VoltDB Engineers) do, then run one of these commands:
-
-For Centos 5.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get new Python, then packages:
-
-    wget http://download.fedoraproject.org/pub/epel/5/i386/epel-release-5-4.noarch.rpm
-    sudo rpm -Uvh epel*.rpm
-    sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc \
-        ant-trax gcc gcc-c++ python valgrind ntp python26 git-all python26-httplib2 \
-        python26-distribute python26-devel ccache
 
 For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get some newer stuff, then packages:
 
