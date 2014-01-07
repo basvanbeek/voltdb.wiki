@@ -17,7 +17,7 @@ If you want to install the stuff we (VoltDB Engineers) do, then run one of these
 
 For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get some newer stuff, then packages:
 
-    wget http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-5.noarch.rpm
+    wget http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
     sudo rpm -Uvh epel*.rpm
     sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc ant-trax \
         gcc gcc-c++ python valgrind ntp python26 git-all python-httplib2 \
