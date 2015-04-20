@@ -1,7 +1,8 @@
 I just started working at VoltDB.  The wiki page for building with VoltDB seem to be
 oriented to working with Linux.  I have a macbook, so I thought I would document the
 kit for building on a mac as I figure it out.  This was all done on April 20, 2015, so
-it may not be completely timely.
+it may not be completely timely.  The difference is not all that great, but some tools
+must be acquired from non-standard places.
 
 Just for context, I started from the original [New Developer's page](https://wiki.voltdb.com/pages/viewpage.action?pageId=557091#NewDeveloperIntro-%28akaNewDeveloperIntro%29-GettingAccounts&PermissionsSetUpEverywhere).  This led me to the [Eclipse setup page](https://github.com/VoltDB/voltdb/wiki/Setting-up-an-Eclipse-Project) which is on the github wiki.
 
