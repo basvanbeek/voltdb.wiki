@@ -57,9 +57,9 @@ VoltProjectBuilder can produce catalogs using an API rather than external files.
                          "  id INTEGER DEFAULT '0' NOT NULL," +
                          "  number INTEGER NOT NULL," +
                          "  text VARCHAR(255) NOT NULL," +
-                         "  PRIMARY KEY (id)" +
+                         "  PRIMARY KEY (number)" +
                          "); " +
-                         "CREATE UNIQUE INDEX i1 ON t1 (id);");
+                         "CREATE ASSUMEUNIQUE INDEX i1 ON t1 (id);");
     builder.addPartitionInfo("t1", "number");
 
 ### Create the stored procedure.
@@ -76,7 +76,7 @@ For example:
       import org.voltdb.VoltTable;
       
       @ProcInfo (
-          partitionInfo = "t1.number: 0",
+          partitionInfo = "t1.number: 1",
          singlePartition = true
       )
       public class TestProcedure extends VoltProcedure {
@@ -154,9 +154,9 @@ The full example code below pulls together the previous code snippets and adds s
                                      "  id INTEGER DEFAULT '0' NOT NULL," +
                                      "  number INTEGER NOT NULL," +
                                      "  text VARCHAR(255) NOT NULL," +
-                                     "  PRIMARY KEY (id)" +
+                                     "  PRIMARY KEY (number)" +
                                      "); " +
-                                     "CREATE UNIQUE INDEX i1 ON t1 (id);");
+                                     "CREATE ASSUMEUNIQUE INDEX i1 ON t1 (id);");
                 builder.addPartitionInfo("t1", "number");
      
     			// Register stored procedures.
