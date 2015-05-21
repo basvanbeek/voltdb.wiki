@@ -4,6 +4,7 @@ This describes a step by step procedure for setting up an Eclipse project with a
 ## Prerequisites.
 * You have downloaded VoltDB.
 * You have a VoltDB jar file.
+* You have completed 'Setting up an Eclipse Project'.
 
 ## Create a new test project and configure it for VoltDB.
 * Choose File / New / Java Project from the menu.
