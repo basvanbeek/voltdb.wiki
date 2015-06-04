@@ -1,6 +1,8 @@
 # Simple client in Eclipse
 This describes a step by step procedure for setting up an Eclipse project with a simple test application that allows debugging of stored procedure and client code.
 
+Enterprise Users: Please note that the instructions and sample code do not currently work with VoltDB Enterprise Edition, because the ServerThread class does not support receiving a license file. You can work with the Community Edition just for testing until a fix is available.
+
 ## Prerequisites.
 * You have downloaded VoltDB.
 * You have a VoltDB jar file.
