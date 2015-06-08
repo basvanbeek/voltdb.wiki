@@ -1,7 +1,7 @@
 # Simple client in Eclipse
 This describes a step by step procedure for setting up an Eclipse project with a simple test application that allows debugging of stored procedure and client code.
 
-Enterprise Users: Please note that the instructions and sample code do not currently work with VoltDB Enterprise Edition, because the ServerThread class does not support receiving a license file. You can work with the Community Edition just for testing until a fix is available.
+Enterprise Users (post-5.4): When following these instructions and using the sample code with the Enterprise Edition, please note that you must also provide the license file path through the VoltDB.Configuration object m_pathToLicense member. This is not necessary when testing against the Community Edition. The sample code has the necessary line commented out and preceded with "//Enterprise Users: ". 
 
 ## Prerequisites.
 * You have downloaded VoltDB.
@@ -49,6 +49,8 @@ The configuration object specifies the catalog file paths. The example code belo
     VoltDB.Configuration config = new VoltDB.Configuration(new PortGenerator());
     config.m_pathToCatalog = Configuration.getPathToCatalogForTest("testclient.jar");
     config.m_pathToDeployment = Configuration.getPathToCatalogForTest("testclient.xml");
+    //Enterprise Users (post-5.4): Un-comment the following line and specify the path to your license file. 
+    // config.m_pathToLicense = "/path/to/license.xml";
 
 ### Use a VoltProjectBuilder object to create a schema.
 VoltProjectBuilder can produce catalogs using an API rather than external files.
@@ -149,6 +151,8 @@ The full example code below pulls together the previous code snippets and adds s
                 VoltDB.Configuration config = new VoltDB.Configuration(new PortGenerator());
                 config.m_pathToCatalog = Configuration.getPathToCatalogForTest("testclient.jar");
                 config.m_pathToDeployment = Configuration.getPathToCatalogForTest("testclient.xml");
+                //Enterprise Users (post-5.4): Un-comment the following line and specify the path to your license file. 
+                // config.m_pathToLicense = "/path/to/license.xml";
     
                 // Specify the DDL and partitioning.
                 VoltProjectBuilder builder = new VoltProjectBuilder();
