@@ -94,7 +94,8 @@ That's been my experience, but I won't pretend to have met all the edge cases.
 	   default build command (make) and make the build directory
 	   ${workspace_loc:/voltdb/obj/CONFIG}, where "CONFIG" is either
            release or debug, depending on the configuration.  You can
-           choose this quickly with the "Workspace..." button.
+           choose this quickly with the "Workspace..." button to choose
+           the folder.
 	4. In the "Behavior" setting, make the Incremental Build Target
 	   be "main test".  That's two targets.  If you want to select
 	   the "Build on resource save", select "main" as well.  I find
