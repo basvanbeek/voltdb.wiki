@@ -44,5 +44,5 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[The Storage & Execution Engine]]
    * [[Transaction Management]]
 1. VoltDB Application Development
-   * [[Using Eclipse to Develop and Debug VoltDB Client Applications]]
+   * [[Using Eclipse to Develop and Debug VoltDB Stored Procedures and Client Applications]]
    
