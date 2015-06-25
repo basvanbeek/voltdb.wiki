@@ -22,10 +22,6 @@ VoltDB relies on loading our own library jar file and some third party libraries
 * Press Add External JARs... and select the voltdb (not client) jar file the VoltDB distribution "voltdb" folder.
 
 ### Add the native library dependency.
-If you are using VoltDB 5.4 or later, skip this step.
-
-With VoltDB 5.3 or earlier, continue on....
-
 From the Libraries tab in "Configure Build Path"...
 
 * Open the JRE System Library item in the build path tree.
