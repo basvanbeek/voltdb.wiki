@@ -14,14 +14,19 @@ Enterprise Users (post-5.4): When following these instructions and using the sam
 * Press Next >.
 
 ###  Add the Java library dependencies.
-VoltDB relies on loading our own library jar file and some third party libraries. They can be found in the "voltdb" and "lib" folders of a VoltDB distribution. It also needs a native JNI library from the "voltdb" folder of the distribution.
+VoltDB relies on loading our own library jar file and some third party libraries. They can be found in the "voltdb" and "lib" folders of a VoltDB distribution. It also needs a native JNI library from the "voltdb" folder of the distribution that we will add in the next step if necessary.
 
+* Right click the "Test" project and select "Build Path" and then "Configure Build Path".
 * Select the Libraries tab.
 * Press Add External JARs... and select all jar files in the VoltDB distribution "lib" folder.
 * Press Add External JARs... and select the voltdb (not client) jar file the VoltDB distribution "voltdb" folder.
 
 ### Add the native library dependency.
-From the Libraries tab...
+If you are using VoltDB 5.4 or later, skip this step.
+
+With VoltDB 5.3 or earlier, continue on....
+
+From the Libraries tab in "Configure Build Path"...
 
 * Open the JRE System Library item in the build path tree.
 * Select the Native library location line.
