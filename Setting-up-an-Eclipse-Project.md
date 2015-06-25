@@ -99,7 +99,7 @@ If you create a default Save Action, VoltDB recommends creating the action with 
 * Configure: "Add missing @Override annotations"
 * Configure: "Add missing @Override annotations to implementations of interface methods"
 * Configure: "Add missing @Deprecated annotations"
-* Configure: "Remove training white spaces on all lines"
+* Configure: "Remove trailing white spaces on all lines"
 
 Note that if your save action reformats the source code considerably, please apply the reformatting first, check it in to git, then apply your changes.  This will highlight a concise change/diff set for your changes.
 
