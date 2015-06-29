@@ -15,7 +15,7 @@ There are other tools that are not required, but are quite useful, like [ccache]
 
 If you want to install the stuff we (VoltDB Engineers) do, then run one of these commands:
 
-For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get some newer stuff, then packages:
+#### For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get some newer stuff, then packages:
 
     wget http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
     sudo rpm -Uvh epel*.rpm
@@ -23,7 +23,9 @@ For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get 
         gcc gcc-c++ python valgrind ntp python26 git-all python-httplib2 \
         python-setuptools python-devel ccache
 
-For Recent Ubuntus:
+Note by John Hugg on 6/29/15: I'm not sure you still need EPEL on CentOS to build VoltDB on CentOS 6 or 7. If you're picking a Linux OS to do VoltDB work, most of us use Ubuntu variants and the going might be a bit easier.
+
+#### For Recent Ubuntus (We test on 12.04, 14.04):
 
     sudo apt-get -y install ant build-essential ant-optional default-jdk python \
         valgrind ntp ccache git-arch git-completion git-core git-svn git-doc \
