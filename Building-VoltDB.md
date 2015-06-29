@@ -13,23 +13,43 @@ Parts of our test code requires [Valgrind](http://valgrind.org/) on Linux (but n
 
 There are other tools that are not required, but are quite useful, like [ccache](http://ccache.samba.org/).
 
-If you want to install the stuff we (VoltDB Engineers) do, then run one of these commands:
+If you want to install the stuff we (VoltDB Engineers) do, then follow the instructions for your platform below. If your Linux platform isn't mentioned, you probably just need to figure out how to get jdk7, ant, C++ build toolchain and python setup for your distribution.
 
-#### For Centos 6.x, first install [EPEL](http://fedoraproject.org/wiki/EPEL) to get some newer stuff, then packages:
+#### For Centos/RHEL 6.x Linuxes
+
+Rirst install [EPEL](http://fedoraproject.org/wiki/EPEL) to get access some newer packages:
 
     wget http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
     sudo rpm -Uvh epel*.rpm
+    
+Then install the packages needed:
+    
     sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc ant-trax \
         gcc gcc-c++ python valgrind ntp python26 git-all python-httplib2 \
         python-setuptools python-devel ccache
 
 Note by John Hugg on 6/29/15: I'm not sure you still need EPEL on CentOS to build VoltDB on CentOS 6 or 7. If you're picking a Linux OS to do VoltDB work, most of us use Ubuntu variants and the going might be a bit easier.
 
-#### For Recent Ubuntus (We test on 12.04, 14.04):
+#### For Recent Ubuntu Linuxes (We test on 12.04, 14.04):
+
+Run this command to install dependencies as packages:
 
     sudo apt-get -y install ant build-essential ant-optional default-jdk python \
         valgrind ntp ccache git-arch git-completion git-core git-svn git-doc \
         git-email python-httplib2 python-setuptools python-dev apt-show-versions
+
+#### For Recent (Mac) OS Xs (We test on 10.8, 10.10):
+
+A note about package management:
+* You should install [homebrew](http://brew.sh) to manage command line open source tools. It allows you to install, say ccache, by typing `brew install cache` into terminal. You can upgrade easily too. Check it out.
+* You may want to install [brew cask](https://github.com/caskroom/homebrew-cask). This will allow you to install binary GUI apps like `brew cask install google-chrome`. That's just an example.
+* Finally, you may want to "tap" homebrew-cask-versions, by typing `brew tap caskroom/versions`. This will allow you to install alternate casks, notably JDK 1.7.
+
+Steps to setup a system for OS X development.
+
+1. Install Xcode for the full IDE from the App Store, or install just the command line developer tools by typing `xcode-select --install` into a terminal window. This includes gcc, git, etc...
+2. Install Java 1.7 from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html). If you've installed brew, cask, and tapped cask-versions, you can install JDK 7 by typing `brew cask install java7`.
+3. You probably need to install Ant. The best way to do this is to use `brew install ant`. I suppose you could install it manually from Apache as well.
 
 ## Getting the code
 
