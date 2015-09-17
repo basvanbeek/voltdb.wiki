@@ -41,7 +41,7 @@ Run this command to install dependencies as packages:
 #### For Recent (Mac) OS Xs (We test on 10.8, 10.10):
 
 A note about package management:
-* You should install [homebrew](http://brew.sh) to manage command line open source tools. It allows you to install, say ccache, by typing `brew install cache` into terminal. You can upgrade easily too. Check it out.
+* You should install [homebrew](http://brew.sh) to manage command line open source tools. It allows you to install, say ccache, by typing `brew install ccache` into terminal. You can upgrade easily too. Check it out.
 * You may want to install [brew cask](https://github.com/caskroom/homebrew-cask). This will allow you to install binary GUI apps like `brew cask install google-chrome`. That's just an example.
 * Finally, you may want to "tap" homebrew-cask-versions, by typing `brew tap caskroom/versions`. This will allow you to install alternate casks, notably JDK 1.7.
 
