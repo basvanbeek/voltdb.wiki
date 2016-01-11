@@ -1,12 +1,12 @@
 ## Setting up your environment
 
-VoltDB's code and build system is setup to run on 64-bit Linux or OS X running on X86_64. We've built on Linux kernels from 2.6.18 and up. We test OS X builds on 10.8 and 10.10, but the basic build may still work on older other OS X versions.
+VoltDB's code and build system is setup to run on 64-bit Linux or OS X running on X86_64. We've built on Linux kernels from 2.6.18 and up. We test OS X builds on 10.9 and 10.10, but the basic build may still work on older other OS X versions.
 
 In addition, VoltDB's build system requires the following software:
 
 * Java 1.7 (Note: No building on Java 1.8 yet)
 * Apache [Ant](http://ant.apache.org/) 1.7 or newer
-* GNU C++ 4.4 or newer or many versions of GCC/Clang
+* A compiler with C++11 support: GNU C++ 4.4 or newer or on OS X, XCode 5.0 (with Clang 3.3) or newer
 * [Python](http://python.org) 2.6 or newer (probably works on 2.4 for now)
 * [cmake](https://cmake.org/) 2.8 or newer
 
