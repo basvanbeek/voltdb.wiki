@@ -6,8 +6,9 @@ In addition, VoltDB's build system requires the following software:
 
 * Java 1.7 (Note: No building on Java 1.8 yet)
 * Apache [Ant](http://ant.apache.org/) 1.7 or newer
-* GNU C++ 4.2 or newer or many versions of GCC/Clang
+* GNU C++ 4.4 or newer or many versions of GCC/Clang
 * [Python](http://python.org) 2.6 or newer (probably works on 2.4 for now)
+* [cmake](https://cmake.org/) 2.8 or newer
 
 Parts of our test code requires [Valgrind](http://valgrind.org/) on Linux (but not OS X).
 
@@ -17,7 +18,7 @@ If you want to install the stuff we (VoltDB Engineers) do, then follow the instr
 
 #### For Centos/RHEL 6.x Linuxes
 
-Rirst install [EPEL](http://fedoraproject.org/wiki/EPEL) to get access some newer packages:
+First install [EPEL](http://fedoraproject.org/wiki/EPEL) to get access some newer packages:
 
     wget http://download.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm
     sudo rpm -Uvh epel*.rpm
@@ -26,7 +27,7 @@ Then install the packages needed:
     
     sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc ant-trax \
         gcc gcc-c++ python valgrind ntp python26 git-all python-httplib2 \
-        python-setuptools python-devel ccache
+        python-setuptools python-devel ccache cmake
 
 Note by John Hugg on 6/29/15: I'm not sure you still need EPEL on CentOS to build VoltDB on CentOS 6 or 7. If you're picking a Linux OS to do VoltDB work, most of us use Ubuntu variants and the going might be a bit easier.
 
@@ -34,11 +35,11 @@ Note by John Hugg on 6/29/15: I'm not sure you still need EPEL on CentOS to buil
 
 Run this command to install dependencies as packages:
 
-    sudo apt-get -y install ant build-essential ant-optional default-jdk python \
+    sudo apt-get -y install ant build-essential ant-optional default-jdk python cmake \
         valgrind ntp ccache git-arch git-completion git-core git-svn git-doc \
         git-email python-httplib2 python-setuptools python-dev apt-show-versions
 
-#### For Recent (Mac) OS Xs (We test on 10.8, 10.10):
+#### For Recent (Mac) OS Xs (We test on 10.9, 10.10):
 
 A note about package management:
 * You should install [homebrew](http://brew.sh) to manage command line open source tools. It allows you to install, say ccache, by typing `brew install ccache` into terminal. You can upgrade easily too. Check it out.
