@@ -4,7 +4,7 @@ VoltDB's code and build system is setup to run on 64-bit Linux or OS X running o
 
 In addition, VoltDB's build system requires the following software:
 
-* Java 1.7 (Note: No building on Java 1.8 yet)
+* Java 1.8
 * Apache [Ant](http://ant.apache.org/) 1.7 or newer
 * A compiler with C++11 support: GNU C++ 4.4 or newer or on OS X, XCode 5.0 (with Clang 3.3) or newer
 * [Python](http://python.org) 2.6 or newer (probably works on 2.4 for now)
@@ -14,7 +14,7 @@ Parts of our test code requires [Valgrind](http://valgrind.org/) on Linux (but n
 
 There are other tools that are not required, but are quite useful, like [ccache](http://ccache.samba.org/).
 
-If you want to install the stuff we (VoltDB Engineers) do, then follow the instructions for your platform below. If your Linux platform isn't mentioned, you probably just need to figure out how to get jdk7, ant, C++ build toolchain and python setup for your distribution.
+If you want to install the stuff we (VoltDB Engineers) do, then follow the instructions for your platform below. If your Linux platform isn't mentioned, you probably just need to figure out how to get jdk8, ant, C++ build toolchain and python setup for your distribution.
 
 #### For Centos/RHEL 6.x Linuxes
 
@@ -39,17 +39,19 @@ Run this command to install dependencies as packages:
         valgrind ntp ccache git-arch git-completion git-core git-svn git-doc \
         git-email python-httplib2 python-setuptools python-dev apt-show-versions
 
+If JDK8 is not installed, you can get it from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+
 #### For Recent (Mac) OS Xs (We test on 10.9, 10.10):
 
 A note about package management:
 * You should install [homebrew](http://brew.sh) to manage command line open source tools. It allows you to install, say ccache, by typing `brew install ccache` into terminal. You can upgrade easily too. Check it out.
 * You may want to install [brew cask](https://github.com/caskroom/homebrew-cask). This will allow you to install binary GUI apps like `brew cask install google-chrome`. That's just an example.
-* Finally, you may want to "tap" homebrew-cask-versions, by typing `brew tap caskroom/versions`. This will allow you to install alternate casks, notably JDK 1.7.
+* Finally, you may want to "tap" homebrew-cask-versions, by typing `brew tap caskroom/versions`. This will allow you to install alternate casks, notably JDK 1.8.
 
 Steps to setup a system for OS X development.
 
 1. Install Xcode for the full IDE from the App Store, or install just the command line developer tools by typing `xcode-select --install` into a terminal window. This includes gcc, git, etc...
-2. Install Java 1.7 from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html). If you've installed brew, cask, and tapped cask-versions, you can install JDK 7 by typing `brew cask install java7`.
+2. Install Java 1.8 from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). If you've installed brew, cask, and tapped cask-versions, you can install JDK 8 by typing `brew cask install java8`.
 3. You probably need to install Ant. The best way to do this is to use `brew install ant`. I suppose you could install it manually from Apache as well.
 
 ## Getting the code
