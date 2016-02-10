@@ -1,12 +1,12 @@
 # What this gives you.
-This gives you a way of using Eclipse on C++ code.  You get code indexing
-and some kinds of debugging.  You will not be able to debug the C++ code in
-a running server using JNI.  You will be able to debug C++ code in a running
-server using IPC.
+This gives you a way of using Eclipse on C++ code.  You get code indexing and
+building.  It's possible to debug the EE using gdb or lldb,
+but that is not detailed here.  This just helps you get your project building,
+and helps you browse the code.
 
 There used to be a complicated way to do this documented here.  But the solution
 [here](http://www.codexperiments.com/java/2011/03/tips-tricks-an-hybrid-javac-eclipse-revisited/)
-is much easier and works better.
+is much easier and works better.  This link gives the pattern used here for VoltDB.
 
 1. Make sure the Java project is properly configured.  This should not take much work.
 1. Use "File->New->Other->C/C++/Convert to a C/C++ Project".  This will add the C++
