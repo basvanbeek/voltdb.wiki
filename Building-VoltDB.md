@@ -27,7 +27,7 @@ Then install the packages needed:
     
     sudo yum -y install ant ant-nodeps ant-junit ant-scripts ant-javadoc ant-trax \
         gcc gcc-c++ python valgrind ntp python26 git-all python-httplib2 \
-        python-setuptools python-devel ccache cmake
+        python-setuptools python-devel ccache cmake bzip2
 
 Note by John Hugg on 6/29/15: I'm not sure you still need EPEL on CentOS to build VoltDB on CentOS 6 or 7. If you're picking a Linux OS to do VoltDB work, most of us use Ubuntu variants and the going might be a bit easier.
 
