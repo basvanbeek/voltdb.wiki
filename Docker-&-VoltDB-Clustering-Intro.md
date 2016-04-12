@@ -1,8 +1,8 @@
 ## Prerequisites 
 
-Ensure you've installed JDK7, Docker and boot2docker (if on a Mac).
+Ensure you've installed JDK8, Docker and boot2docker (if on a Mac).
 
-http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html
+http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 https://docs.docker.com/installation/mac/
 https://docs.docker.com/installation/ubuntulinux/
 
@@ -16,12 +16,12 @@ The first step is to create a folder in which to build our VoltDB image.
 
 Next, unpack your downloaded VoltDB tar.gz file into this directory in a folder named "voltdb-ent".
 
-`tar -xzf /path/to/LINUX-voltdb-5.3.tar.gz voltdb-ent`
+`tar -xzf /path/to/voltdb-ent-6.2.tar.gz voltdb-ent`
 
 Create a file named "Dockerfile" in the directory with the following contents:
 ```
-# VoltDB on top of Docker base JDK7 images
-FROM java:7
+# VoltDB on top of Docker base JDK8 images
+FROM java:8
 WORKDIR /root
 COPY voltdb-ent/ voltdb-ent/
 WORKDIR /root/voltdb-ent
@@ -121,8 +121,8 @@ os.execv("/root/voltdb-ent/bin/voltdb",
 
 Now update our dockerfile to copy the new script in:
 ```
-# VoltDB on top of Docker base JDK7 images
-FROM java:7
+# VoltDB on top of Docker base JDK8 images
+FROM java:8
 WORKDIR /root
 COPY voltdb-ent/ voltdb-ent/
 COPY deploy.py voltdb-ent/       # this is a new line
