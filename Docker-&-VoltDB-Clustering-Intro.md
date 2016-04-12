@@ -119,6 +119,8 @@ os.execv("/root/voltdb-ent/bin/voltdb",
           "--host=" + sys.argv[3]])
 ```
 
+Make sure this script is executable. Try something like `chmod a+x deploy.py` to accomplish this.
+
 Now update our dockerfile to copy the new script in:
 ```
 # VoltDB on top of Docker base JDK8 images
