@@ -16,11 +16,11 @@ Our code conventions are not as comprehensive as some projects. In general, try 
 
 ## Appropriate Licenses
 
-Our binary distribution is licensed under the [GPL3](http://gplv3.fsf.org/) and is copyright [VoltDB Inc](http://voltdb.com).
+Our distribution is licensed under the [AGPL3](https://www.gnu.org/licenses/agpl-3.0.en.html) and is copyright [VoltDB Inc](http://voltdb.com).
 
-Code written for VoltDB has two main licenses. The product code in [/src](https://github.com/VoltDB/voltdb/tree/master/src) is licensed under GPLv3. The test code in [/tests](https://github.com/VoltDB/voltdb/tree/master/tests) is licensed under [MIT/X11](http://en.wikipedia.org/wiki/MIT_License). Since some of the code is GPL3, the whole kit is GPL3. So why license the test code differently? If you want to take any of the test code to test your VoltDB projects, or to test other software, you are not bound by the GPL3. If you make improvements, we'd love it if you contributed them back to us, but it's not legally required.
+Code written for VoltDB has two main licenses. The product code in [/src](https://github.com/VoltDB/voltdb/tree/master/src) is licensed under AGPLv3. The test code in [/tests](https://github.com/VoltDB/voltdb/tree/master/tests) is licensed under [MIT/X11](http://en.wikipedia.org/wiki/MIT_License). Since some of the code is AGPL3, the whole kit is AGPL3. So why license the test code differently? If you want to take any of the test code to test your VoltDB projects, or to test other software, you are not bound by the AGPL3. If you make improvements, we'd love it if you contributed them back to us, but it's not legally required.
 
-Note that we integrate a lot of third party code with VoltDB. All the third party code has GPL3 compatible licenses and are used according to the terms of both the original license and the GPL. We have made some changes to some of the third-party code we integrate. When the changes are significant, we make license the _changes_ to the original files as GPL3 with VoltDB copyright. The original versions of the file are still licensed by the original copyright holder under the original license. The header at the top of the file should make that clear.
+Note that we integrate a lot of third party code with VoltDB. All the third party code has AGPL3 compatible licenses and are used according to the terms of both the original license and the AGPL. We have made some changes to some of the third-party code we integrate. When the changes are significant, we make license the _changes_ to the original files as AGPL3 with VoltDB copyright. The original versions of the file are still licensed by the original copyright holder under the original license. The header at the top of the file should make that clear.
 
 So the VoltDB source typically has two licensing related headers at the top of its code.
 
