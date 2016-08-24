@@ -81,7 +81,7 @@ The other option is to set this same configuration for individual JUnit test cas
 
 The dialog that appears is tabbed at the top below the "Name:" field. Select the second tab named "Arguments". In the "VM arguments box in the middle, enter the same content from above:
 
-    -ea -Xmx1g -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
+    -ea -Xmx1g -Duse.javalib=true -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
 
 Then click "OK". Your test or main() routine will now run with assertions, heap and logging set correctly. Note that you will need to make this settings change for each launch configuration. Since this rapidly becomes annoying, most people set these options globally.
 
