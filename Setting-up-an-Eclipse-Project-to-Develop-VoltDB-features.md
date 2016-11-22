@@ -1,3 +1,5 @@
+Note: this is for setting up a project for VoltDB employees or contributors to develop the database itself.  If you want to set up a project for developing an application that uses VoltDB, follow [these instructions](Using Eclipse to Develop, Unit Test, and Debug VoltDB Stored Procedures and Client Applications).
+
 ### Assumptions
 
 * You are running a version of Linux or OS X that can build and run VoltDB. 
@@ -6,8 +8,8 @@
 
 All of the above are described [here](Building VoltDB).
 
-* You have installed Eclipse, either via a download from [eclipse.org](http://eclipse.org/downloads), or via your distribution's package manager. Note that the current version of Eclipse at the time of this writing is Eclipse Indigo 4.4.x and many distributions will package an older version. This may or may not work on older Eclipse versions. Downloading is pretty painless as the install has no real dependencies. You can just uncompress the download into a directory and go.
-* You are running recent code from the master branch. If not your mileage may vary.
+* You have installed Eclipse, either via a download from [eclipse.org](http://eclipse.org/downloads), or via your distribution's package manager. We recommend Eclipse Indigo 4.4.x or later.  Some Linux distributions will package an older version which may or may not work, but upgrading is easy.
+* You are running recent code from the master branch. If not, your mileage may vary.
 
 ### 1. Create or choose an Eclipse workspace directory
 
@@ -56,13 +58,29 @@ If you haven't run Eclipse before, you may have to click through a splash screen
 
 ### 5. Create the Project
 
-From the "File" menu, select "New" followed by "Java Project". You'll need to name this project "voltdb" to match the name of the workspace subfolder that contains your VoltDB source code. If you've done this part right, most of the options on the first screen will be greyed out. Everything needed to set up the project is pulled from the ".classpath" file, so you won't need to make any changes. You can click "Finish", or to see what settings were used from the ".classpath" file, you can click "Continue" and then "Finish".
+From the "File" menu, select "New" followed by "Java Project". You'll need to name this project "voltdb" to match the name of the workspace subfolder that contains your VoltDB source code. 
+
+If you've done this part right, most of the options on the first screen will be greyed out. Everything needed to set up the project is pulled from the ".classpath" file, so you won't need to make any changes. 
+
+There are some specific JVM settings needed to successfully build VoltDB, and these must be set at the JRE level.  Since these settings include VoltDB-specific arguments, we recommend creating a project-specific JRE.  
+
+Click "Configure JREs".  Select "Java SE 8 [1.8.0_version]", then click "Duplicate".  Then on the JRE Definition dialog, make the following changes:
+
+For the JRE name, add a suffix to the JRE name such as "(for VoltDB)".
+
+For "Default VM Arguments:", add the following:
+
+    -ea -Xmx1g -Duse.javalib=true -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
+
+Then click "Finish".
+
+Back on the "Create a Java Project" dialog, select "Use a project specific JRE" and select the duplicate JRE that you just created "Java SE 8 [1.8.0_version] (for VoltDB)".   
+
+You can click "Finish", or to see what settings were used from the ".classpath" file, you can click "Continue" and then "Finish".
 
 If all has gone well, your project will start building in the background. Once that is complete you will get a successful build with no errors (you will see Java compiler warnings, but those are expected). If you do see errors, skip ahead to the "When things go wrong" section below (apologies if there's no content there yet).
 
-### 6. Set Global JVM Defaults
-
-If you plan on running VoltDB code from within Eclipse, you're going to want to tweak the configuration of the JVM while running VoltDB test code or application code. You'll want to add (at least) the following three JVM command line args:
+#### About those JVM arguments...
 
 * `-ea`: This enables assertions. This has a trivial impact on performance, and it will often alert you to problems sooner and with more clarity.
 * `-Xmx1g`: This sets the max heap to 1GB. This is plenty large for almost any use of VoltDB. For most use cases, 256MB would be enough, but if you have 8GB of system memory or more, a 1GB max heap is a safer choice.
@@ -71,11 +89,9 @@ If you plan on running VoltDB code from within Eclipse, you're going to want to 
 
 We at VoltDB know of two places to set args for the JVM used when running code inside Eclipse. You can either set workspace-global options for all code run, or local options for a particular JUnit test case or main() routine. It would be nice if you could configure something project-global so that, for instance, it affected only VoltDB executables but not other projects in your workspace. If anyone knows how this might be accomplished, let us know.
 
-Setting JVM configuration for the entire workspace is usually preferred. That way you don't have to retype the settings all the time, and you're less likely to forget to enable assertions or logging for an individual test. To do this, first choose the "Preferences" menu item. This item is in the "Eclipse" menu on the Mac and in the "Window" menu on Linux (usually). From the hierarchical menu on the left, choose "Java" and then the sub-item, "Installed JREs". There should now be one or more JVMs listed on the right; one should be a default. To change the settings for a JVM globally, select it, and click "Edit...". A new dialog box will appear. Now you can add command line arguments to the third text box from the top, entitled, "Default VM Arguments:". My settings say something like:
+Setting JVM configuration for a JRE is preferred. That way you don't have to retype the settings all the time, and you're less likely to forget to enable assertions or logging for an individual test. If you already created a project using your default JRE, you can still do this, first choose the "Preferences" menu item. This item is in the "Eclipse" menu on the Mac and in the "Window" menu on Linux (usually). From the hierarchical menu on the left, choose "Java" and then the sub-item, "Installed JREs". There should now be one or more JVMs listed on the right; one should be a default. 
 
-    -ea -Xmx1g -Duse.javalib=true -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
-
-Click "Finish" and now all code run from Eclipse should be properly set up.
+To change the settings for a JRE, select it, and click "Edit...". A new dialog box will appear. Now you can add command line arguments to "Default VM Arguments:".  You could do this for your default JRE, but since these settings are specific to VoltDB, you might prefer to create a project-specific JRE as described above.
 
 The other option is to set this same configuration for individual JUnit test cases or main() routines. To do this, select the "Properties" menu item from the "Project" menu. From the hierarchical menu on the left, choose "Run/Debug Settings". If you have never run any code in Eclipse, you may not have any launch configurations. Come back to this point after you have either run some code with the default settings, or created a launch configuration with the "New..." button. Once you have launch configurations, select one and click the "Edit..." button.
 
