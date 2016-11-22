@@ -1,4 +1,3 @@
-# Simple database application in Eclipse with unit test
 This describes a step by step procedure for setting up an Eclipse project with a simple test application that allows unit testing and debugging of stored procedure and client code.
 
 ## Prerequisites.
