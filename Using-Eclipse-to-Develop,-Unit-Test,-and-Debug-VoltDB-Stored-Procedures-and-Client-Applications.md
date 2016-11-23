@@ -55,6 +55,7 @@ In order to write a unit test that creates an in-process VoltDB instance, you al
 * Click "OK"
 
 ### Add a simple log4j configuration file
+* Select the "src" folder
 * Choose File / New / File
   * File Name: log4j.xml
   * Click "Finish"
