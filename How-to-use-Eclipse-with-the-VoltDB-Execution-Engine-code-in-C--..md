@@ -39,23 +39,17 @@ the GUI you can change to a C++ perspective and mash the little hammer.
 
 ## How to debug C++ code in Eclipse on the Mac.
   This is really pretty easy, even though Apple does
-  not facilitate the use of non-Apple tools  The instructions for getting
-  gdb and making it usable can be found on this web page:
+  not facilitate the use of non-Apple tools.
+  The instructions for getting gdb and making it usable can be found on this web page:
       http://wiki.lazarus.freepascal.org/GDB_on_OS_X_Mavericks_and_Xcode_5
   OR, if this address does not work,  search for "macos gdb xcode 5".
-  It's mostly about installing homebrew if necessary, and gdb and signing the gdb binary.
+  It's mostly about installing homebrew if necessary, and gdb and code-signing the gdb binary.
 
-  After you have acquired gdb and codesigned it, it will typically be at /usr/local/bin/gdb.
+  After you have acquired gdb and code-signed it, it will typically be at /usr/local/bin/gdb.
   Go to the Eclipse preference page, choose C/C++ -> Debug -> GDB and set the
   location of the GDB Debugger to /usr/local/bin/gdb, or wherever you put it.
      
   GDB seems to be able to debug clang++ binaries, so you should be all set.  You can
-  debug VoltDB cppunit tests as C++ applications.  Presumably you can attach to VoltDB
-  servers running in IPC mode, but I have not tried that.  Attaching gdb to a VoltDB
-  server running in a JVM may not work very well, but you can try it and see
-  (and report back here).
-
-
-
-
-	   
+  debug VoltDB cppunit tests as C++ applications.
+  Presumably you can attach to VoltDB servers running in IPC mode, but that has not been tried -- report back here if you get this to work.
+  Attaching gdb to a VoltDB server running in a JVM may not work very well, either, but you can try that too (and report back here.
