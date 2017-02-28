@@ -28,7 +28,7 @@ While this is Github, A pull request should probably not be the first we hear fr
 
 1. Getting Set Up
    * [[Building VoltDB]]
-   * [[Setting up an Eclipse Project]]
+   * [[Setting up an Eclipse Project to Develop VoltDB features]]
 1. Digging Into Code
    * [[A Tour of the VoltDB Repository]]
    * [[Code Conventions & Licensing]]
