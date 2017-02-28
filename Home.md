@@ -29,6 +29,8 @@ While this is Github, A pull request should probably not be the first we hear fr
 1. Getting Set Up
    * [[Building VoltDB]]
    * [[Setting up an Eclipse Project to Develop VoltDB features]]
+   * [[How I installed a build environment for MacOS]]
+   * [[How to use Eclipse with the VoltDB Execution Engine code in C]]
 1. Digging Into Code
    * [[A Tour of the VoltDB Repository]]
    * [[Code Conventions & Licensing]]
@@ -48,5 +50,8 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[The Storage & Execution Engine]]
    * [[Transaction Management]]
 1. VoltDB Application Development
-   * [[Using Eclipse to Develop and Debug VoltDB Stored Procedures and Client Applications]]
+   * [[Using Eclipse to Develop, Unit Test, and Debug VoltDB Stored Procedures and Client Applications]]
+   * [[Docker & VoltDB Clustering Intro]]
+   * [[Getting Started With VoltDB, JDBC and Railo]]
+
    
