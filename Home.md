@@ -3,7 +3,7 @@
 This Github wiki for the VoltDB project will focus on documentation for those looking to build, modify and understand the VoltDB source code. It is not the best place to get started for those wishing to merely _use_ VoltDB. Here are some other resources:
 
 * If you'd like to understand more about VoltDB from a high level: 
-[http://voltdb.com/products](http://voltdb.com/products)
+[http://voltdb.com/product](http://voltdb.com/product)
 * If you're looking for VoltDB user documentation: 
 [http://docs.voltdb.com](http://docs.voltdb.com)
 * If you're looking to download binary VoltDB: 
