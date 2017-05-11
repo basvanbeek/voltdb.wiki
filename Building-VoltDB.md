@@ -31,7 +31,7 @@ Then install the packages needed:
 
 Note by John Hugg on 6/29/15: I'm not sure you still need EPEL on CentOS to build VoltDB on CentOS 6 or 7. If you're picking a Linux OS to do VoltDB work, most of us use Ubuntu variants and the going might be a bit easier.
 
-#### For Recent Ubuntu Linuxes (We test on 12.04, 14.04):
+#### For Recent Ubuntu Linuxes (We test on 14.04, 16.04):
 
 Run this command to install dependencies as packages:
 
@@ -39,9 +39,11 @@ Run this command to install dependencies as packages:
         valgrind ntp ccache git-arch git-completion git-core git-svn git-doc \
         git-email python-httplib2 python-setuptools python-dev apt-show-versions
 
-If JDK8 is not installed, you can get it from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
+If JDK8 is not installed on 14.04, you can get it from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html).
 
-#### For Recent (Mac) OS Xs (We test on 10.9, 10.10):
+16.04 defaults to JDK8, so that's the recommended platform for now.
+
+#### For Recent (Mac) OS Xs (We test mostly on 10.11 and 10.12):
 
 A note about package management:
 * You should install [homebrew](http://brew.sh) to manage command line open source tools. It allows you to install, say ccache, by typing `brew install ccache` into terminal. You can upgrade easily too. Check it out.
@@ -52,7 +54,7 @@ Steps to setup a system for OS X development.
 
 1. Install Xcode for the full IDE from the App Store, or install just the command line developer tools by typing `xcode-select --install` into a terminal window. This includes gcc, git, etc...
 2. Install Java 1.8 from [Oracle](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html). If you've installed brew, cask, and tapped cask-versions, you can install JDK 8 by typing `brew cask install java8`.
-3. You probably need to install Ant. The best way to do this is to use `brew install ant`. I suppose you could install it manually from Apache as well.
+3. You will need to install Ant, CMake and you may want CCache. The best way to do this is to use `brew install ant cmake ccache`.
 
 ## Getting the code
 

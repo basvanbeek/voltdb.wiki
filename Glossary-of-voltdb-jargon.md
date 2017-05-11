@@ -8,7 +8,7 @@ _SITE_: A synonym for partition replica.
 
 _K-FACTOR_: K-factor is the partition replication factor. A partition is replicated (k + 1) times. A database can survive (k) node failures without loss of data availability.
 
-_NODE_: A node is a computer running a VoltDB database process. Each node contains one or more partition replicas.
+_NODE_: A node is a computer running a VoltDB database process. Each node contains one or more partition replicas. This is often interchangeable with "host" or "process".
  
 _CLUSTER_: A cluster comprises nodes that form a single VoltDB database.
 
