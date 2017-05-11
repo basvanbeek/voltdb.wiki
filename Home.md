@@ -49,7 +49,6 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[Implementing SQL Functions]]
    * [[The Storage & Execution Engine]]
    * [[Transaction Management]]
-   * [[Deeper Dive into LoadSinglePartitionTable]]
 1. VoltDB Application Development
    * [[Using Eclipse to Develop, Unit Test, and Debug VoltDB Stored Procedures and Client Applications]]
    * [[Docker & VoltDB Clustering Intro]]
