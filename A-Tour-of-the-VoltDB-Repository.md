@@ -4,17 +4,29 @@
 
 These include `build-client.xml, build-importers.xml, build.py, build.xml, buildtools.py, and version.txt`
 
+These are files used to make `ant voltdb` work.
+
+ _More detail is needed here._
+
 ### Readmes & License
 
 `README.md`
 
+The VoltDB readme. [Click Here](https://github.com/VoltDB/voltdb/blob/master/README.md) to read it.
+
 `README.thirdparty`
+
+This is a list of third party software used in VoltDB or in related software or tests. It includes the licenses for each product for compliance reasons.
 
 ### Development Support
 
-`template.classpath`
+`template.classpath` 
 
-### version 
+This file can be renamed `.classpath` to be used as part of an Eclipse project. It lists all of the code and jar dependencies to work with VoltDB code. Note if you rename it, it will be hidden on most UNIX-esque systems.
+
+### version.txt
+
+This contains the version number the build system uses to make VoltDB binaries and kits. If you change it, you can make VoltDB version 27.90.4 if you like.
 
 ## bin
 

@@ -24,10 +24,15 @@ We welcome contributions to the VoltDB community edition.  Before we can accept 
 
 While this is Github, A pull request should probably not be the first we hear from you. It's very unlikely we'll be able to accept. Get in touch with us and we'll see how we can work together.
 
+## External Documents
+
+* [Reasons Behind the VoltDB Architecture](https://www.voltdb.com/product/architecture/)
+* [How VoltDB Does Transactions](https://www.voltdb.com/wp-content/uploads/2017/03/How_VoltDB_Does_Transactions.pdf) (PDF)
+
 ## Contents (Red links are TODOs)
 
 1. Getting Set Up
-   * [[Building VoltDB]]
+   * [[Building VoltDB]] on Linux or MacOS
    * [[Setting up an Eclipse Project to Develop VoltDB features]]
    * [[How to use Eclipse with the VoltDB Execution Engine code in C]]
 1. Digging Into Code
@@ -43,7 +48,7 @@ While this is Github, A pull request should probably not be the first we hear fr
    * [[Architectural Diagram]]
    * [[The System Catalog]]
    * [[VoltCore]]
-   * [[The Project Compiler]]
+   * [[The DDL and Procedure Compiler]]
    * [[The SQL Planner]]
    * [[Implementing SQL Functions]]
    * [[The Storage & Execution Engine]]
