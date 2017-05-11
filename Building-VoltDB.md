@@ -7,7 +7,7 @@ In addition, VoltDB's build system requires the following software:
 * Java 1.8
 * Apache [Ant](http://ant.apache.org/) 1.7 or newer
 * A compiler with C++11 support: GNU C++ 4.4 or newer or on OS X, XCode 5.0 (with Clang 3.3) or newer
-* [Python](http://python.org) 2.6 or newer (probably works on 2.4 for now)
+* [Python](http://python.org) 2.6 or newer
 * [cmake](https://cmake.org/) 2.8 or newer
 
 Parts of our test code requires [Valgrind](http://valgrind.org/) on Linux (but not OS X).
