@@ -43,13 +43,19 @@ The Catalog file is standard Java Jar, which means it's just a zip file. You can
 
 _more soon_
 
+## The Catalog Update Process
+
+The "Catalog Update" process is an umbrella term at VoltDB to describe changes to the Deployment.xml contents or the Catalog Jarfile contents. Most settings changes use it for now. An example of an exception is logging configuration changes which use a different path.
+
+The Catalog update process has several steps and what actually happens depends on how the update arrives and what the update contains.
+
+_CHART HERE_
+
 ## Compiling A Catalog
 
 _more soon_
 
-## The Catalog Update Process
 
-_more soon_
 
 ## The Startup Process
 
