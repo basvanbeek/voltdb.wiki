@@ -49,7 +49,7 @@ The "Catalog Update" process is an umbrella term at VoltDB to describe changes t
 
 The Catalog update process has several steps and what actually happens depends on how the update arrives and what the update contains.
 
-_CHART HERE_
+[[/uploads/catalogupdate.png]]
 
 ## Compiling A Catalog
 
