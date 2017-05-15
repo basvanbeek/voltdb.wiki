@@ -41,7 +41,52 @@ The Catalog file is standard Java Jar, which means it's just a zip file. You can
 
 ## Catalog.txt
 
-_more soon_
+#### spec.txt
+
+The catalog metadata is arranged in a hierarchical-schema that is defined in [/src/catgen/spec.txt](https://github.com/VoltDB/voltdb/blob/master/src/catgen/spec.txt). It should be very human readable. It supports integers (`int`), strings (`string`) and booleans (`boolean`) as core types. It supports one-to-many, parent-child relationships using '*' to denote a collection of the specified type. It supports 1-1 weak (non-ownership) references using '?'. 
+
+This schema file is passed to [catalog.py](https://github.com/VoltDB/voltdb/blob/master/src/catgen/catalog.py) in the same directory to generate source code files in Java and C++ that enforce the schema provided. This step is triggered upon a regular Ant build if the spect.txt file has been changed. Note the keyword `javaonly` denotes a type that doesn't get generated in C++. A collection of children with a `javaonly` type simply doesn't exist in C++ code.
+
+#### Catalog Commands
+
+Catalog schema are loaded and saved by reading or generating catalog commands. Serializing a catalog metadata involves generating the list of commands that, when replayed from an empty catalog, will produce the current metadata.
+
+Each catalog command is a single line that modifies the state of the catalog deterministically. Each has exactly 4, space-separated fields that are called `cmd`, `path`, `arg1`, and `arg2` in the code.
+
+`cmd` is always `a` for "add", `d` for "delete", or `s` for "set". Add creates new children of a node. Delete removes them. Set modifies a field's value.
+
+The `path` field always references a specific catalog node using catalog path syntax. It can also be the literal `$PREV` as a shortcut to imply the most recently referenced path. Path syntax uses / for parent-child and # to specify which field collection to follow. For example:
+
+`/clusters#cluster/databases#database/groups#administrator`
+
+So all commands look like:
+
+* `a {PARENT PATH} {CHILD COLLECTION NAME} {NEW CHILD NAME}`
+* `d {PARENT PATH} {CHILD COLLECTION NAME} {CHILD TO DELETE NAME}`
+* `s {NODE PATH} {FIELD NAME} {VALUE}`
+
+Here's some example commands from a real catalog:
+
+```
+add / clusters cluster
+set /clusters#cluster localepoch 1199145600
+set $PREV securityEnabled false
+set $PREV httpdportno 0
+set $PREV jsonapi false
+set $PREV networkpartition false
+set $PREV voltRoot ""
+...
+add /clusters#cluster/databases#database groups user
+set /clusters#cluster/databases#database/groups#user admin false
+set $PREV defaultproc true
+set $PREV defaultprocread true
+set $PREV sql true
+set $PREV sqlread true
+set $PREV allproc true
+```
+There are some tradeoffs to this simplicity and human-readability. Parsing this file is slower than a binary format. Sometimes values, such as multi-line strings, need to be base64-encoded to fit on one, very long line. Finally the catalog.txt files can grow pretty big, but they do compress well. None of these issues have been large enough to make us change the format, but that may change in the future.
+
+We also use commands to generate diffs between one set of metadata and another. This is the only reason we need the Delete command. More on this in the seconds below.
 
 ## The Catalog Update Process
 
@@ -51,11 +96,50 @@ The Catalog update process has several steps and what actually happens depends o
 
 [[/uploads/catalogupdate.png]]
 
+## Use of HSQLDB in VoltDB
+
+VoltDB has forked an older version of [HSQLDB](http://www.hsqldb.org) and embedded it within VoltDB. VoltDB uses this to parse and validate SQL, but it is not used for data storage.
+
+The code is all in [/src/hsqldb19b3](https://github.com/VoltDB/voltdb/tree/master/src/hsqldb19b3/org/hsqldb_voltpatches) and the main entry point for VoltDB purposes is [HSQLInterface.java](https://github.com/VoltDB/voltdb/blob/master/src/hsqldb19b3/org/hsqldb_voltpatches/HSQLInterface.java). 
+
+[`public static HSQLInterface loadHsqldb()`](https://github.com/VoltDB/voltdb/blob/master/src/hsqldb19b3/org/hsqldb_voltpatches/HSQLInterface.java#L125) creates an in-memory (no persistence) HSQLDB instance with no schema or data. Then you can run DDL against it to modify the schema.
+
+Why do this?
+
+1. Many errors in user DDL are handled by HSQL and VoltDB can just pass them on. Create a table twice? HSQL has an error for that. Have a negative length VARCHAR? HSQL has an error for that.
+2. Once we have the right schema loaded in HSQLDB, we can use this local instance to parse and verify validity of SQL statements.
+
+When a procedure or ad-hoc query needs to compile SQL DML or DQL (inserts, updates, deletes and selects) into a VoltDB plan that can be executed against the VoltDB execution engine, the first step is to ask HSQLDB to turn it into an intermediate data structure. This is done by running [getXMLCompiledStatement(..)](https://github.com/VoltDB/voltdb/blob/master/src/hsqldb19b3/org/hsqldb_voltpatches/HSQLInterface.java#L309). The returned value is of type VoltXMLElement, but it's not actually XML anymore, but sort of a hierarchical binary data structure representing the plan.
+
+Like with DDL, many common errors the user might make are caught here. Query a table that doesn't exist? You'll get an HSQLDB error. 
+
+There are pros and cons to this approach. It let us get started faster in 2008, and it has some nice features we use for testing that I won't go into here. We did have to heavily modify HSQLDB to support the VoltDB SQL types and those types only. We've also extensively modified the HSQLDB parser over the years to support SQL that HSQLDB doesn't support, or at least didn't support at the time we forked it. 
+
+## DDL That HSQLDB Doesn't Handle
+
+There's no `PARTITION TABLE foo;` in HSQLDB. In fact, VoltDB now has a parser that runs before statements are passed to HSQLDB. In [org.voltdb.compiler.DDLCompiler](https://github.com/VoltDB/voltdb/blob/master/src/frontend/org/voltdb/compiler/DDLCompiler.java), all DDL is run through a preprocessor that tries to match things like `PARTITION TABLE` or `CREATE PROCEDURE FROM CLASS`. Only when the preprocessor doesn't handle the statement is it passed on to HSQL. 
+
+In a running VoltDB, the embedded HSQLDB in-memory instance will have the same tables as VoltDB does, but will not have any schema data on partitioning, on procedures, or on any other VoltDB-specific schema.
+
 ## Compiling A Catalog
+
+Most of the Catalog compiling code is in the [org.voltdb.compiler](https://github.com/VoltDB/voltdb/tree/master/src/frontend/org/voltdb/compiler) package. These classes take three things as input to produce a Catalog artifact:
+
+1. SQL DDL in text form.
+2. User-provided Java classes for procedures, formatters, supporting code, etc...
+3. Deployment File.
 
 _more soon_
 
+## The Diff Engine
 
+The Diff Engine ([source](https://github.com/VoltDB/voltdb/blob/master/src/catgen/in/javasrc/CatalogDiffEngine.java)) takes two instances of [org.voltdb.Catalog](https://github.com/VoltDB/voltdb/blob/master/src/catgen/in/javasrc/Catalog.java) and computes the catalog commands needed to move from the first catalog to the second. It _also_ computes whether this change is a supported change to run on a live cluster.
+
+An example unsupported change would be a new catalog that narrows a column, as this could cause data truncation or loss. Another example is a catalog that changes the partitioning key of a table, as this is not something we support on live data.
+
+However, both of these changes _would_ be legal if the relevant tables we empty. The Diff Engine can flag such changes and output a list of tables that must be empty.
+
+Along these lines, the Diff Engine also computes all kinds of other stuff, like whether the change involves C++ Execution Engine code at all, or if it's limited to Java. Can this change be made concurrent with an ongoing snapshot or elastic join? Etc... Most of this should be pretty clear if you look at the member fields of [CatalogDiffEngine.java](https://github.com/VoltDB/voltdb/blob/master/src/catgen/in/javasrc/CatalogDiffEngine.java).
 
 ## The Startup Process
 
