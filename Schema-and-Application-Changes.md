@@ -129,7 +129,17 @@ Most of the Catalog compiling code is in the [org.voltdb.compiler](https://githu
 2. User-provided Java classes for procedures, formatters, supporting code, etc...
 3. Deployment File.
 
-_more soon_
+First, the DDL is processed. Tables are created and partitioned using HSQLDB and our preprocessor. Ultimately catalog metadata is created for all schema. Procedures are collected, but not compiled until after all of the tables are created.
+
+Finally procedures are compiled into catalog metadata. They are class-loaded and instantiated to verify they are proper, instantiate-able Java classes. We don't run them at this time, so this isn't a perfect guarantee they won't try to pull in a class that isn't available at runtime.
+
+We parse all of the SQL statements and run them through the statement compiler. This statement compiler could be a whole wiki page itself. Here we will just say it is a fairly typical, heuristics-based SQL planner/optimizer that also has to understand partitioning and the difference between single and multi-partition SQL. The plans that are generated are hex-encoded and stored in the catalog metadata.
+
+At the end of the process a Catalog jarfile is produced that contains the catalog commands to create the catalog metadata, the Java class files provided by the user, and some other metadata as described above.
+
+#### Compiling Changes to the Current Catalog
+
+VoltDB _always_ compiles catalogs from the three complete inputs described in the previous section. If it only has deltas, say a new class or a single DDL statement, it first constructs a new DDL file by appending any new DDL to existing canonical DDL, and it also creates a new set of classes by merging (or removing as specified) classes from the current user classes. Then it compiles a new catalog.
 
 ## The Diff Engine
 
@@ -141,10 +151,41 @@ However, both of these changes _would_ be legal if the relevant tables we empty.
 
 Along these lines, the Diff Engine also computes all kinds of other stuff, like whether the change involves C++ Execution Engine code at all, or if it's limited to Java. Can this change be made concurrent with an ongoing snapshot or elastic join? Etc... Most of this should be pretty clear if you look at the member fields of [CatalogDiffEngine.java](https://github.com/VoltDB/voltdb/blob/master/src/catgen/in/javasrc/CatalogDiffEngine.java).
 
-## The Startup Process
+## @UpdateApplicationCatalog
+
+[@UpdateApplicationCatalog](https://github.com/VoltDB/voltdb/blob/master/src/frontend/org/voltdb/sysprocs/UpdateApplicationCatalog.java) is the procedure that updates the catalog transactionally. If you look at the flow chart above, you will see that this transaction isn't called until the new catalog is compiled and the diffs have been generated and approved. This is the part that blocks other transactions.
+
+#### run Method
+
+The run method is run at the Multi-Partition Initiator (MPI). It does the following things:
+
+1. Verify the catalog diff was planned against the current catalog. This eliminates race conditions if two calls to @UpdateApplicationCatalog happen at roughly the same time.
+2. Push the new catalog to ZooKeeper.
+3. Run the verification fragment on all sites.
+4. If verify fails, write old version of the catalog to ZooKeeper and end transaction with no ill effects.
+5. If verification succeeds, run the fragment that actually updates the catalog globally.
+
+#### Fragment 1: Verify
+
+This fragment runs on every site (partition replicas) and has two jobs.
+
+1. Sync up every site. The second fragment won't be sent out until every site acknowledges the first fragment. This means having two fragments will ensure every site is running @UpdateApplicationCatalog and nothing else when the update fragment is run.
+2. Verify that all ducks are in a row to update. First, are the tables that are supposed to be empty, empty? Second, are all of the Java classes safe to instantiate on every node? The catalog compiler checks that we can instantiate them on the node where compiled, but sometimes the environment will differ between nodes and this is some protection against that problem.
+
+#### Fragment 2: Update
+
+The update fragment does the actual catalog transition work. Note that once this fragment starts, it can't be rolled back. We've already checked in the run method and in the first fragment that this won't trigger a constraint violation and the catalog is readable and the right one everywhere, so it won't fail unless the node fails. If some sites fail due to node failure, that's ok because at least the live sites will succeed.
+
+The first step is to tell RealVoltDB to update the catalog. This is done only on the lowest site id on each node, i.e. only once per node. RealVoltDB will ensure the catalog is updated at ClientInterfaces and everywhere it needs to be (except execution sites).
+
+The second major step is to update the site-local catalog transactionally.
+
+Note, there are a few other tricks here, like ignoring two identical updates and special handling for replica clusters.
+
+## Restoring from Snapshots with Schema
 
 _more soon_
 
-## Restoring from Snapshots with Schema
+## Replaying @UpdateApplicationCatalog Invocations from Command Log
 
 _more soon_
