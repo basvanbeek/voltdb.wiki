@@ -6,7 +6,7 @@ Note: this is for setting up a project for VoltDB employees or contributors to d
 * You have installed all of the prerequisite software to build VoltDB.
 * You have, in fact, built VoltDB using the command line. 
 
-All of the above are described [here](Building VoltDB).
+All of the above are described [here](https://github.com/VoltDB/voltdb/wiki/Building-VoltDB).
 
 * You have installed Eclipse, either via a download from [eclipse.org](http://eclipse.org/downloads), or via your distribution's package manager. We recommend Eclipse Indigo 4.4.x or later.  Some Linux distributions will package an older version which may or may not work, but upgrading is easy.
 * You are running recent code from the master branch. If not, your mileage may vary.
