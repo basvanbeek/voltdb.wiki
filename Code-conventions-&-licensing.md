@@ -8,19 +8,19 @@ Our code conventions are not as comprehensive as some projects. In general, try 
 * 4-space indent.
 * "m_" prefix for instance/member variables.
 * No hard line length rule, but we specifically don't break at 80 columns. 120 is probably more reasonable.
-* JAVA: Lowercase first letter camel case for variables. Capital first letter camel case for types/classes. All caps for static final constants.
-* C++: Same rules about the case of first letters and constants. (We have poor consistency between underscores and camel case.) 
+* **JAVA:** Lowercase first letter camel case for variables. Capital first letter camel case for types/classes. All caps for static final constants.
+* **C++:** Same rules about the case of first letters and constants. (We have poor consistency between underscores and camel case.) 
 * Most Java classes have member variables declared at the top.
 * Most C++ classes have member variables declared at the bottom.
 * Control statements (if, while, etc) always use braces, even for one-liners.
 
 ## Appropriate Licenses
 
-Our distribution is licensed under the [AGPL3](https://www.gnu.org/licenses/agpl-3.0.en.html) and is copyright [VoltDB Inc](http://voltdb.com).
+Our distribution is licensed under the [AGPL3](https://www.gnu.org/licenses/agpl-3.0.en.html) and is copyright [VoltDB Inc.](http://voltdb.com).
 
 Code written for VoltDB has two main licenses. The product code in [/src](https://github.com/VoltDB/voltdb/tree/master/src) is licensed under AGPLv3. The test code in [/tests](https://github.com/VoltDB/voltdb/tree/master/tests) is licensed under [MIT/X11](http://en.wikipedia.org/wiki/MIT_License). Since some of the code is AGPL3, the whole kit is AGPL3. So why license the test code differently? If you want to take any of the test code to test your VoltDB projects, or to test other software, you are not bound by the AGPL3. If you make improvements, we'd love it if you contributed them back to us, but it's not legally required.
 
-Note that we integrate a lot of third party code with VoltDB. All the third party code has AGPL3 compatible licenses and are used according to the terms of both the original license and the AGPL. We have made some changes to some of the third-party code we integrate. When the changes are significant, we make license the _changes_ to the original files as AGPL3 with VoltDB copyright. The original versions of the file are still licensed by the original copyright holder under the original license. The header at the top of the file should make that clear.
+Note that we integrate a lot of third party code with VoltDB. All the third party code has AGPL3 compatible licenses and is used according to the terms of both the original license and the AGPL. We have made some changes to some of the third-party code we integrate. When the changes are significant, we make license the _changes_ to the original files as AGPL3 with VoltDB copyright. The original versions of the file are still licensed by the original copyright holder under the original license. The header at the top of the file should make that clear.
 
 So the VoltDB source typically has two licensing related headers at the top of its code.
 
