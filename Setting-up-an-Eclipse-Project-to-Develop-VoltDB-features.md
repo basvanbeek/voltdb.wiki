@@ -60,7 +60,7 @@ If you haven't run Eclipse before, you may have to click through a splash screen
 
 From the "File" menu, select "New" followed by "Java Project". You'll need to name this project "voltdb" to match the name of the workspace subfolder that contains your VoltDB source code. 
 
-If you've done this part right, most of the options on the first screen will be greyed out. Everything needed to set up the project is pulled from the ".classpath" file, so you won't need to make any changes. 
+If you've done this part right, most of the options on the first screen will be grayed out. Everything needed to set up the project is pulled from the ".classpath" file, so you won't need to make any changes. 
 
 There are some specific JVM settings needed to successfully build VoltDB, and these must be set at the JRE level.  Since these settings include VoltDB-specific arguments, we recommend creating a project-specific JRE.  
 
@@ -99,11 +99,11 @@ The dialog that appears is tabbed at the top below the "Name:" field. Select the
 
     -ea -Xmx1g -Duse.javalib=true -Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml
 
-Then click "OK". Your test or main() routine will now run with assertions, heap and logging set correctly. Note that you will need to make this settings change for each launch configuration. Since this rapidly becomes annoying, most people set these options globally.
+Then click "OK". Your test or main() routine will now run with assertions, heap and logging set correctly. Note that you will need to make this setting change for each launch configuration. Since this rapidly becomes annoying, most people set these options globally.
 
 ### 7. VoltDB Coding Conventions and Eclipse Save Actions
 
-VoltDB has several coding convention that is enforced during build.  Specifically, you must remove all trailing spaces at the end of a line, and even on blank (empty) lines. Code convention information [here](https://github.com/VoltDB/voltdb/wiki/Code-conventions-&-licensing). Prior to checking in code, you should run "ant licensecheck" and it will verify that your code doesn't have trailing whitespaces. If you are an Eclipse user, which I assume you are since you are reading this chapter, you can set up a default "Save Action" to "Remove trailing white spaces on all lines".  
+VoltDB has several coding conventions that are enforced during the building process. Specifically, you must remove all trailing spaces at the end of a line, and even on blank (empty) lines. Code convention information [here](https://github.com/VoltDB/voltdb/wiki/Code-conventions-&-licensing). Prior to checking in code, you should run "ant licensecheck" and it will verify that your code doesn't have trailing whitespaces. If you are an Eclipse user, which I assume you are since you are reading this chapter, you can set up a default "Save Action" to "Remove trailing white spaces on all lines".  
 
 If you create a default Save Action, VoltDB recommends creating the action with the following settings:
 
@@ -117,22 +117,38 @@ If you create a default Save Action, VoltDB recommends creating the action with 
 * Configure: "Add missing @Deprecated annotations"
 * Configure: "Remove trailing white spaces on all lines"
 
-Note that if your save action reformats the source code considerably, please apply the reformatting first, check it in to git, then apply your changes.  This will highlight a concise change/diff set for your changes.
+Note that if your save action reformats the source code considerably, please apply the reformatting first, check it into git, then apply your changes.  This will highlight a concise change/diff set for your changes.
 
 Additionally, a rule of thumb when editing VoltDB code:  Do not introduce new code formatting - follow the current formatting conventions already in use in the code you are editing, or migrate it to the following:
 
-    class Foo implements PureAwesome
+```java
+class Foo implements PureAwesome
+{
+    public void kickAss()
     {
-       public void kickAss()
-       {
-           if (takeNames) {
-           }
-           else {
-           }
-       }
+        if (takeNames) {
+        }
+        else {
+        }
     }
+}
+```
 
-### 8. Running a JUnit test case from within Eclipse
+### 8. Running VoltDB from within Eclipse
+
+If you want to run/debug VoltDB database from within Eclipse, follow the steps below:
+1. Go to "Run -> Debug Configurations" or "Run -> Run Configurations";
+2. Right click the "Java Application" tree item from the left, choose "New";
+3. In the "Main" tab, give a name to the configuration, say "voltdb community";
+4. In the "Project" text box, type in "voltdb" if running community edition, "pro" if running enterprise edition;
+5. In the "Main class" text box, type in "org.voltdb.VoltDB";
+6. Switch to the "Arguments" tab, enter the arguments for different running scenarios:
+    * If you are running VoltDB community edition, type in `create force`
+    * If you are running VoltDB community edition but in the IPC mode, type in `ipc create force`
+    * If you are running VoltDB enterprise edition, type in `create force license "${workspace_loc}/voltdb/voltdb/license.xml"`, assuming that you have placed the license file in the default location.
+7. Save the configuration and now you can run/debug VoltDB in Eclipse.
+
+### 9. Running a JUnit test case from within Eclipse
 
 There is nothing unique to VoltDB about running JUnit tests from within Eclipse. There's lots of documentation out there and your search engine of choice will be good to you.
 
@@ -142,7 +158,7 @@ At the main Eclipse window, with the "Package Explorer" tab open (usually on the
 
 The test should run and the "JUnit" tab in Eclipse should have a nice green bar showing all tests passed.
 
-### 9. When things go wrong
+### 10. When things go wrong
 
 This section lists some common problems and their solutions, but will continue to get fleshed out a bit. Feedback on this section is welcome.
 
