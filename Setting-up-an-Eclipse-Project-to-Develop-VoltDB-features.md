@@ -146,6 +146,7 @@ If you want to run/debug VoltDB database from within Eclipse, follow the steps b
     * If you are running VoltDB community edition, type in `create force`
     * If you are running VoltDB community edition but in the IPC mode, type in `ipc create force`
     * If you are running VoltDB enterprise edition, type in `create force license "${workspace_loc}/voltdb/voltdb/license.xml"`, assuming that you have placed the license file in the default location.
+    * For new CLI: `license "${workspace_loc}/voltdb/voltdb/license.xml" voltdbroot "${workspace_loc}/voltdb" probe placementgroup 0 mesh`
 7. Save the configuration and now you can run/debug VoltDB in Eclipse.
 
 ### 9. Running a JUnit test case from within Eclipse
