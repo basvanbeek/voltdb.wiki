@@ -5,6 +5,8 @@ Our code conventions are not as comprehensive as some projects. In general, try 
 * All files have an appropriate license, see below. **(Hard Rule)**
 * No tabs anywhere in any source file. **(Hard Rule)**
 * No trailing whitespace on lines. **(Hard Rule)**
+* Java code must follow Java [secure coding standards](http://www.oracle.com/technetwork/java/seccodeguide-139067.html). **(Hard Rule)**
+* Any use of C standard library code must follow C [secure coding standards](http://www.open-std.org/JTC1/SC22/wg14/www/docs/n1225.pdf) (pdf). **(Hard Rule)**
 * 4-space indent.
 * "m_" prefix for instance/member variables.
 * No hard line length rule, but we specifically don't break at 80 columns. 120 is probably more reasonable.
