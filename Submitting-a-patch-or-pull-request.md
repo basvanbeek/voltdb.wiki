@@ -1,6 +1,6 @@
 VoltDB uses the standard github workflow, meaning we make use of forking and  pull requests.
 
-If you have work you wish to submit to VoltDB, first please make sure that you have signed and submitted a contributors license agreement (CLA).  The document can be found here: http://community.voltdb.com/node/110
+If you have work you wish to submit to VoltDB, first please make sure that you have signed and submitted a contributors license agreement (CLA).  The document can be found here: https://www.voltdb.com/contributor-license-agreement/
 
 The workflow is essentially the following:
 
