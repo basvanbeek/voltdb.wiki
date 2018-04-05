@@ -1,4 +1,5 @@
-Note: this is for setting up a project for VoltDB employees or contributors to develop the database itself.  If you want to set up a project for developing an application that uses VoltDB, follow [these instructions](Using Eclipse to Develop, Unit Test, and Debug VoltDB Stored Procedures and Client Applications).
+### Note:
+This is for setting up a project for VoltDB employees or contributors to develop the database itself.  If you want to set up a project for developing an application that uses VoltDB, follow [these instructions](https://github.com/VoltDB/voltdb/blob/master/examples/HOWTOs/EclipseUnitTestDebug.md).
 
 ### Assumptions
 
@@ -15,24 +16,32 @@ All of the above are described [here](https://github.com/VoltDB/voltdb/wiki/Buil
 
 You may already be using Eclipse and have a workspace directory you want to use. If you don't have a workspace, or you would like to use a new workspace, create a folder somewhere to be your Eclipse workspace. For the purposes of this walkthrough, assume you're making a folder called `workspace` in your home directory, like so:
 
-`mkdir ~/workspace`
+```
+    mkdir ~/workspace
+```
 
 At a command prompt, make the workspace directory your working directory.
 
-`cd ~/workspace`
+```
+    cd ~/workspace
+```
 
 ### 2. Put the VoltDB source in the workspace directory and build it.
 
 You may already have a working copy of the VoltDB source somewhere. In that case, you can move (or copy) it to the workspace directory. Assuming my existing checkout is at `~/projects/voltdb` and my working directory is `~/workspace`:
 
-    mv -rf ~/projects/voltdb .
+```
+    mv -rf ~/projects/voltdb
     cd voltdb
+```
 
 Alternatively, you can clone the VoltDB source repository into your workspace and build it:
 
+```
     git clone https://github.com/VoltDB/voltdb.git
     cd voltdb
     ant
+```
 
 If that's unsuccessful, see the [[Building VoltDB]] page for more details.
 
@@ -42,7 +51,9 @@ Make sure your working directory is still the voltdb working copy directory insi
 
 VoltDB provides a template Eclipse `.classpath` file called `template.classpath`. The Eclipse `.classpath` file acts as a project manifest, describing where the source files and jar files are and where the built files go. To use the template, copy it like so:
 
+```
    cp template.classpath .classpath
+```
 
 It's best to copy, rather than to rename because `template.classpath` is a git-tracked file and git might complain if it's missing.
 
@@ -50,9 +61,9 @@ It's best to copy, rather than to rename because `template.classpath` is a git-t
 
 Now fire up Eclipse however you want. You'll need to make sure it's using the right workspace. 
 
-* If you've used this Eclipse install before, already have a workspace (that now contains VoltDB source), and want to use that workspace, you should be all set.
+* If you've used this Eclipse installation before, already have a workspace (that now contains VoltDB source), and want to use that workspace, you should be all set.
 * If you've never launched Eclipse before, it will ask you to pick a workspace in a dialog box. Enter the right path and continue.
-* If you've used this Eclipse install before, but want to change the workspace, there is a "Switch Workspace" command in the "File" menu. Select it and set the new path appropriately.
+* If you've used this Eclipse installation before, but want to change the workspace, there is a "Switch Workspace" command in the "File" menu. Select it and set the new path appropriately.
 
 If you haven't run Eclipse before, you may have to click through a splash screen to get to the main screen. If you see the splash screen with circular buttons and no labels, note that the labels display as tooltips on mouseover. Click the button to take you to the workspace.
 
@@ -87,7 +98,7 @@ If all has gone well, your project will start building in the background. Once t
 * `-Dlog4j.configuration=file:${workspace_loc:voltdb/tests}/log4j-allconsole.xml`: This provides a sensible configuration to [log4j](http://logging.apache.org/log4j/), our primary logging library. If you don't pass this property to the JVM, you will see very little output from VoltDB. Note that your path to the config file will be slightly different (particularly, it will contain your own username). Make sure you prefix the path with "file:" to make it a URI. Note that absolute paths will have a 3rd slash to denote the root directory. The example above uses a relative path off of the ${workspace_loc} variable. Change "voltdb" to reflect your project name, if different.
 * `-Duse.javalib=true`: This will ensure that VoltDB server will be able to load the JNI library in Eclipse environment as well. VoltDB server loads the library by default from server jar, which is not available when running in Eclipse. This flag will override loading from the jar and will use java.library.path instead.
 
-We at VoltDB know of two places to set args for the JVM used when running code inside Eclipse. You can either set workspace-global options for all code run, or local options for a particular JUnit test case or main() routine. It would be nice if you could configure something project-global so that, for instance, it affected only VoltDB executables but not other projects in your workspace. If anyone knows how this might be accomplished, let us know.
+We at VoltDB know two places to set args for the JVM used when running code inside Eclipse. You can either set workspace-global options for all code run, or local options for a particular JUnit test case or main() routine. It would be nice if you could configure something project-global so that, for instance, it affected only VoltDB executables but not other projects in your workspace. If anyone knows how this might be accomplished, let us know.
 
 Setting JVM configuration for a JRE is preferred. That way you don't have to retype the settings all the time, and you're less likely to forget to enable assertions or logging for an individual test. If you already created a project using your default JRE, you can still do this, first choose the "Preferences" menu item. This item is in the "Eclipse" menu on the Mac and in the "Window" menu on Linux (usually). From the hierarchical menu on the left, choose "Java" and then the sub-item, "Installed JREs". There should now be one or more JVMs listed on the right; one should be a default. 
 
@@ -138,15 +149,57 @@ class Foo implements PureAwesome
 
 If you want to run/debug VoltDB database from within Eclipse, follow the steps below:
 1. Go to "Run -> Debug Configurations" or "Run -> Run Configurations";
-2. Right click the "Java Application" tree item from the left, choose "New";
+2. Right-click the "Java Application" tree item from the left, choose "New";
 3. In the "Main" tab, give a name to the configuration, say "voltdb community";
 4. In the "Project" text box, type in "voltdb" if running community edition, "pro" if running enterprise edition;
 5. In the "Main class" text box, type in "org.voltdb.VoltDB";
 6. Switch to the "Arguments" tab, enter the arguments for different running scenarios:
-    * If you are running VoltDB community edition, type in `create force`
-    * If you are running VoltDB community edition but in the IPC mode, type in `ipc create force`
-    * If you are running VoltDB enterprise edition, type in `create force license "${workspace_loc}/voltdb/voltdb/license.xml"`, assuming that you have placed the license file in the default location.
-    * For new CLI: `license "${workspace_loc}/voltdb/voltdb/license.xml" voltdbroot "${workspace_loc}/voltdb" probe placementgroup 0 mesh`
+    * If you are running `voltdb init --force`, type in `initialize force voltdbroot "${workspace_loc}/voltdb"`;
+    * If you are running VoltDB community edition, type in `voltdbroot "${workspace_loc}/voltdb" probe placementgroup 0 mesh`
+    * If you are running VoltDB community edition but in the IPC mode, type in `voltdbroot "${workspace_loc}/voltdb" ipc probe placementgroup 0 mesh`
+    * If you are running VoltDB enterprise edition, type in `license "${workspace_loc}/voltdb/voltdb/license.xml" voltdbroot "${workspace_loc}/voltdb" probe placementgroup 0 mesh`, assuming that you have placed the license file in the default location.
+    * If you want to run a VoltDB node in Eclipse as a part of a local cluster, you need to specify explicitly the port numbers so that it doesn't conflict with other nodes you started locally. Here is a script that calculates the ports:
+```bash
+veclipse() {
+    if [ $# -ne 2 ]; then
+        echo "${FUNCNAME[0]} [host count] [node ID]: Get the command to start the [node ID]-th node in a [host count]-node cluster in Eclipse."
+        return
+    fi
+    local port=$(echo "21212+$2-1" | bc)
+    local adminport=$(echo "21212-$2+1" | bc)
+    local httpport=$(echo "8080+$2-1" | bc)
+    local internalport=$(echo "3021+$2-1" | bc)
+    local zkport=$(echo "7181+$2-1" | bc)
+    local ports="port $port adminport $adminport httpport $httpport internalport $internalport zkport $zkport"
+    echo "To run in Eclipse, use:"
+    echo "license \"\${workspace_loc}/voltdb/voltdb/license.xml\" voltdbroot \"\${workspace_loc}/voltdb/node$2\" probe placementgroup 0 $ports mesh localhost hostcount $1"
+}
+```
+This is based on the assumption that you already initialized the `voltdbroot` folder under `${workspace_loc}/voltdb/node${node id}`.
+For example, I want to start a 3-node cluster locally, with site-per-host=2, k=2, I need to prepare the following deployment.xml:
+```xml
+<deployment>
+    <cluster hostcount="3" sitesperhost="2" kfactor="2" />
+</deployment>
+```
+Then in the `voltdb` folder, I need to initialize the `voltdbroot` folders like:
+```
+voltdb init --force -D node1 -C deployment.xml
+voltdb init --force -D node2 -C deployment.xml
+voltdb init --force -D node3 -C deployment.xml
+```
+Assume I want to start node1 and node3 in command line, but start node2 in Eclipse to debug, I will need to run in command-line:
+```
+voltdb start -c 3 -H localhost:3021 -D node1 \
+             --admin=21211 --client=21212 --http=8080 --internal=3021 --zookeeper=7181 &
+voltdb start -c 3 -H localhost:3021 -D node3 \
+             --admin=21209 --client=21214 --http=8082 --internal=3023 --zookeeper=7183 &
+```
+In Eclipse, start `org.voltdb.VoltDB` with the following arguments that you can also get from the bash script I provided above:
+```
+license "${workspace_loc}/voltdb/voltdb/license.xml" voltdbroot "${workspace_loc}/voltdb/node2" probe placementgroup 0 port 21213 adminport 21211 httpport 8081 internalport 3022 zkport 7182 mesh localhost hostcount 3
+```
+
 7. Save the configuration and now you can run/debug VoltDB in Eclipse.
 
 ### 9. Running a JUnit test case from within Eclipse
