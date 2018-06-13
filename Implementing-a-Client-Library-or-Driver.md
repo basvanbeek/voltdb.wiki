@@ -37,10 +37,10 @@ The best way to learn exactly how these features work may be to read the java cl
 
 On a 3-node cluster, with k=1 and sitesperhost=2, I get this topology:
 
+```sql
 1> exec @Statistics TOPO 0;
 
 Partition  Sites     Leader 
-
 ---------- --------- -------
 
          0 1:0, 2:0  1:0    
@@ -66,15 +66,16 @@ HASHTYPE  HASHCONFIG
 --------- -------------------------------
 
 ELASTIC   000040008000000000000005800... 
-
+```
 
 For client affinity, you want to build a map from the PARTITION_ID to the HOST_ID that is the leader:
-Partition  Sites     Leader 
 
+```sql
+Partition  Sites     Leader 
 ---------- --------- -------
 
          0 1:0, 2:0  1:0     
-
+```
 Leader is made up of <host_id>:<site_id>
 This line means partition_id 0 requests should go to host_id 1
 
@@ -111,6 +112,7 @@ The HASHCONFIG is a byte[] that contains the mapping of tokens to partitions. Yo
 
 The other thing needed is for a procedure call, it needs to know whether it is partitioned and if so, which parameter value to hash. Here is an example:
 
+```sql
 3> create table FOO (id integer not null, msg VARCHAR(10));
 
 4> partition table foo on column id;
@@ -131,28 +133,30 @@ NULL           NULL             FOO.insert      NULL       NULL       NULL      
 NULL           NULL             p               NULL       NULL       NULL       {"partitionParameter":0,"partitionParameterType":5,"readOnly":false,"singlePartition":true}               0 p             
 
 NULL           NULL             s               NULL       NULL       NULL       {"readOnly":true,"singlePartition":false}               0 s             
-
+```
 
 
 This should get mapped so that for each procedure, the client knows if it is singlePartition or not, and if it is singlePartition, which parameter is the partition key value, and what is its type.
 
 With all of this information, it is then possible for the client to:
-look up the procedure name
-If it's partitioned, get the partition parameter number and type
-get the value of this parameter
-Hash it using Murmur hash to get the token (see HashinatorLite.java for exactly how).
-look up the token in the map and get the partition_id
-If it's not partitioned, it will go to partition_id 16383 (which represents the multi-partition initiator).
-look up the partition_id in the map to get the host_id
-Send the request to that host_id
+1. look up the procedure name
+    1. If it's partitioned, get the partition parameter number and type
+        1. get the value of this parameter
+        2. Hash it using Murmur hash to get the token (see HashinatorLite.java for exactly how).
+        3. look up the token in the map and get the partition_id
+    2. If it's not partitioned, it will go to partition_id 16383 (which represents the multi-partition initiator).
+2. look up the partition_id in the map to get the host_id
+3. Send the request to that host_id
+
 That is basic client affinity.
 
 The other complications are:
-If a node fails, you not only lose connection to it, but the TOPO mapping will need to be updated. Any partitions where that host was the leader will be assigned to a new leader.
-If a node or nodes are being added, much of this is in flux
+- If a node fails, you not only lose connection to it, but the TOPO mapping will need to be updated. Any partitions where that host was the leader will be assigned to a new leader.
+- If a node or nodes are being added, much of this is in flux
 when they are first added it will create a new set of partitions, and assign leader hosts for those partitions.
-Initially, the HASHCONFIG will not map any tokens to the new partitions.
-Gradually over the course of the "rebalancing" process, the database will be moving records from existing partitions to new partitions, and will simultaneously update the HASHCONFIG to update the mapping of tokens to partitions. However, this may be changing too fast for a client to keep up.
+    - Initially, the HASHCONFIG will not map any tokens to the new partitions.
+    - Gradually over the course of the "rebalancing" process, the database will be moving records from existing partitions to new partitions, and will simultaneously update the HASHCONFIG to update the mapping of tokens to partitions. However, this may be changing too fast for a client to keep up.
+
 I would recommend building without these complications at first, but keep in mind that the mappings will need to be updated in a thread-safe manner when a node fails or when nodes are added.
 
 Ultimately, this is an optimization that improves latency. It is still valid to send any request to any node, so if the client can't keep up, or doesn't implement all of these complications, it just means it will have slightly higher latency until the client affinity mappings can be updated.
