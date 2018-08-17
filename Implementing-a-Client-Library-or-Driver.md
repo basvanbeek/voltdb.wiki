@@ -29,7 +29,7 @@ Client needs to know:
     - implement "the hashinator" and use it to get the partition id for a given partitioning key
         - "the hashinator" uses a consistent hashing algorithm that works in two parts:
         1. hash the value to one of 16384 tokens
-        2. look up in a table the partition_id for the given token. This table is maintained by the database, but the client can subscribe to it and receive updates if/when the assignments change
+        2. look up the partition_id for the given token. This table is maintained by the database, but the client can subscribe to it and receive updates if/when the assignments change
 
 When client affinity is enabled, the client must maintain two lookup tables in memory. One is the assignment of partition mastership to hosts. The other is the mapping of tokens to partitions. Each of these can change over time. The first can change if a node fails, or if nodes are added elastically to the cluster. The second only changes when nodes are added elastically to the cluster, but it changes many hundreds of times throughout the "rebalancing" stage of elastically adding the nodes. During this "rebalancing" stage, it is to be expected that the updates to the mapping of tokens to partitions may lag behind the latest state within the cluster, and so client affinity may not be effective for all of the requests during rebalancing, but generally the changes affect a few tokens at a time, so it shouldn't affect a high percentage of the requests. It may be possible to "subscribe" to changes to these mappings, or at least the client can periodically poll the database for changes.
 
@@ -108,7 +108,7 @@ ELASTIC   000040008000000000000005800...
 
 ELASTIC means that the value needs to be Murmur hashed to a token. There is an alternative (rarely used and no longer supported in v8), I'm not sure what the HASHTYPE string would be, but that would use the older mod function to hash the value directly to a partition.
 
-The HASHCONFIG is a byte[] that contains the mapping of tokens to partitions. You probably need to read HashinatorLite.java source code to see exactly how it reads this byte[] and creates a map. There may be a header that contains some metadata followed by (token,partition_id) pairs.
+The HASHCONFIG is a byte[] that contains the mapping of tokens to partitions. You probably need to read HashinatorLite.java source code to see exactly how it reads this byte[] and creates a map. There may be a header that contains some metadata followed by (token,partition_id) pairs. Also, note that HashinatorLite.java creates a map not from the token values to the partition_ids directly, but from the token values to the offset in the byte[] where the partition_id can be read. This enables changes to the topology to be applied by replacing the byte[] with the new one. The positions of the tokens within the array never change, only the partition_id values within the byte[] change. It would certainly work to use a direct mapping to partition_id, but then when the topology changes the map would need to be completely rebuilt. The way HashinatorLite.java does it is more efficient for a dynamically changing topology, which occurs frequently during the "rebalancing" process after nodes have been elastically added to a cluster.
 
 The other thing needed is for a procedure call, it needs to know whether it is partitioned and if so, which parameter value to hash. Here is an example:
 
@@ -155,8 +155,6 @@ The other complications are:
 - If a node or nodes are being added, much of this is in flux
 when they are first added it will create a new set of partitions, and assign leader hosts for those partitions.
     - Initially, the HASHCONFIG will not map any tokens to the new partitions.
-    - Gradually over the course of the "rebalancing" process, the database will be moving records from existing partitions to new partitions, and will simultaneously update the HASHCONFIG to update the mapping of tokens to partitions. However, this may be changing too fast for a client to keep up.
+    - Gradually over the course of the "rebalancing" process, the database will be moving records from existing partitions to new partitions, and will simultaneously update the HASHCONFIG to update the mapping of tokens to partitions. It is beneficial if the implementation only has to replace the HASHCONFIG byte[] and doesn't need to re-parse it or rebuild any maps.
 
-I would recommend building without these complications at first, but keep in mind that the mappings will need to be updated in a thread-safe manner when a node fails or when nodes are added.
-
-Ultimately, this is an optimization that improves latency. It is still valid to send any request to any node, so if the client can't keep up, or doesn't implement all of these complications, it just means it will have slightly higher latency until the client affinity mappings can be updated.
+Ultimately, client affinity is an optimization that improves latency. It is still valid to send any request to any node.
