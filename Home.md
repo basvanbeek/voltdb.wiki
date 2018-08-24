@@ -17,17 +17,16 @@ We welcome contributions to the VoltDB community edition.  Before we can accept 
 
 ## Getting In Touch
 
-* If you want to chat with VoltDB users and developers:
-[http://chat.voltdb.com](http://chat.voltdb.com) (Slack team)
-* If you're looking for community support forums: 
-[https://forum.voltdb.com/](https://forum.voltdb.com/)
+* VoltDB Stack Overflow – Create threads, post responses and search existing posts on our community forums at [https://stackoverflow.com/questions/tagged/voltdb](https://forum.voltdb.com/)
+* VoltDB Slack Channel – Get an invite to chat with VoltDB users and developers at [http://chat.voltdb.com](http://chat.voltdb.com)
 
-While this is Github, A pull request should probably not be the first we hear from you. It's very unlikely we'll be able to accept. Get in touch with us and we'll see how we can work together.
+While this is Github, a pull request should probably not be the first we hear from you. Get in touch with us in our Slack Channel and and we'll see how we can work together.
 
 ## External Documents
 
 * [Reasons Behind the VoltDB Architecture](https://www.voltdb.com/product/architecture/)
-* [How VoltDB Does Transactions](https://www.voltdb.com/wp-content/uploads/2017/03/How_VoltDB_Does_Transactions.pdf) (PDF)
+* [How VoltDB Does Transactions](https://www.voltdb.com/wp-content/uploads/2017/03/lv-technical-note-how-voltdb-does-transactions.pdfvolt) (PDF)
+* [Transactions and Consistency FAQ](https://www.voltdb.com/resources/transaction-consistency-faq/)
 
 ## Contents (Red links are TODOs)
 
