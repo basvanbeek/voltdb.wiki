@@ -25,7 +25,7 @@ While this is Github, a pull request should probably not be the first we hear fr
 ## External Documents
 
 * [Reasons Behind the VoltDB Architecture](https://www.voltdb.com/product/architecture/)
-* [How VoltDB Does Transactions](https://www.voltdb.com/wp-content/uploads/2017/03/lv-technical-note-how-voltdb-does-transactions.pdfvolt) (PDF)
+* [How VoltDB Does Transactions](https://www.voltdb.com/wp-content/uploads/2017/03/lv-technical-note-how-voltdb-does-transactions.pdf) (PDF)
 * [Transactions and Consistency FAQ](https://www.voltdb.com/resources/transaction-consistency-faq/)
 
 ## Contents (Red links are TODOs)
