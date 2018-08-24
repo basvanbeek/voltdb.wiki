@@ -16,4 +16,4 @@ For further reading:
 
 Forking a repository: https://help.github.com/articles/fork-a-repo
 
-Using pull requests: https://help.github.com/articles/using-pull-requests/
+Using pull requests: https://help.github.com/articles/about-pull-requests/
