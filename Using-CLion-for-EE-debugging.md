@@ -5,7 +5,7 @@
 * Locate the cloned repository, you will see a prompt says "Directory voltdb contains CMakeLists.txt", choose "Open Project"
 * Open the CLion preference. On OS X, you can find the "Preference" menu item from the Application menu.
 * In CLion preference, go to "Build, Execution, Deployment", find "CMake".
-* In the Debug profile, set "Generation path" to "obj/debug"
+* In the Debug profile, set "Generation path" to "obj/debug" (or "obj/release" if in previous step you did release build).
 * Click "Run -> Build", build the project.
 * CLion may already build it once into "cmake-build-debug" folder, you can manually delete it so that it won't show up in your git status.
 
