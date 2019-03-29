@@ -3,9 +3,13 @@
 The first step to implementing a new SQL function is validating that it really **is** an unimplemented SQL function. This can be determined by trying to use the function in an ad hoc query and noting the returned error message. sqlcmd is a handy tool for creating a sample table and running an ad hoc query against it.
 
 One remote possibility is that the SQL function already works, but is not documented.
-If this is the case, please contact VoltDB through our public [forum](https://forum.voltdb.com), so we can amend our documentation.
+If this is the case, please contact VoltDB through our public [Slack](http://chat.voltdb.com/), so we can amend our documentation.
 
-Otherwise, you will get one of a few different error messages when you try to use the new SQL function. The details of the error message reveal whether the SQL function implementation is completely missing or has an incomplete implementation.
+The second step is to decide whether you can do this as a User-Defined Function. VoltDB allows you to write User-Defined Functions in Java that can then be called in SQL. This is a quick and easy to add functionality needed for your application.  For more information see the [Creating Customer SQL Functions chapter in the VoltDB Guide to Performance and Customization](https://docs.voltdb.com/PerfGuide/ChapUDF.php).
+
+If you're still convinced you need to create a SQL function, keep reading.
+
+You're here, so we can assume that your test in sqlcmd failed.  You will get one of a few different error messages when you try to use the SQL function and the details of the error message reveal whether the SQL function implementation is completely missing or has an incomplete implementation.
 
 To identify a completely missing SQL function, compare the error message for your SQL function with the error message for another SQL function that you **know** has no implementation. Try to use the name THIS_FUNCTION_IS_NOT_IMPLEMENTED in the same way that you tried using your SQL function. If the resulting error message is the same except for the function name, you will know that there is not even a partial implementation for your function.
 
